@@ -326,4 +326,15 @@ widgets:
               --f7-card-footer-font-size: var(--oh-footer-size)
               --f7-card-footer-font-weight: 500
               --f7-card-footer-min-height: "=props.footerShow ? '20px' : '0px'"
-              --f7-card-footer-text-color: var(--oh-footer
+              --f7-card-footer-text-color: var(--oh-footer-color)
+              border-top: 1px solid var(--oh-border)
+              box-sizing: border-box
+              font-variant-numeric: tabular-nums
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              padding: 11px 20px
+          slots:
+            default:
+              - component: Label
+                config:
+                  text: =props.footerText || 'Footer'
+                  visible: "=props.footerShow ? true : false"
