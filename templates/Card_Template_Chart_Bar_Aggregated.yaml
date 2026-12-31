@@ -3,7 +3,7 @@ widgets:
   Card_Template_Chart_Bar_Aggregated:
     tags:
       - Card Template Chart Bar Aggregated
-      - Version 0.1
+      - Version 0.2
       - Customizable Template
       - ScrewPlate
     props:
@@ -153,6 +153,12 @@ widgets:
           required: true
           type: TEXT
           groupName: customGroup
+        - description: "Optional series name (Default: Item Label)"
+          label: Series Name
+          name: chartSeriesName
+          required: false
+          type: TEXT
+          groupName: customGroup      
         - default: kWh
           description: Input like 'kWh' or 'm³', etc.
           label: Chart Y UOM
@@ -166,12 +172,12 @@ widgets:
           required: false
           type: TEXT
           groupName: customGroup
-        - description: "Bar Color"
+        - description: Bar Color
           label: Input like '#FFFFFF' or 'red', 'yellow' etc.
           name: chartBarColor
           required: false
           type: TEXT
-          groupName: customGroup          
+          groupName: customGroup
       parameterGroups:
         - name: cardGroup
           label: Card Settings
@@ -252,16 +258,16 @@ widgets:
                     - component: oh-chart
                       config:
                         chartType: year
-                        initialYear: "=props.chartInitialYear ? Number(props.chartInitialYear) : dayjs().year()"                     
-                        stylesheet: |
-                              .menu {
-                                top: -15px;
-                                right: -15px;
-                                transform: scale(0.95);
-                                transform-origin: top right;
-                              }              
+                        initialYear: "=props.chartInitialYear ? Number(props.chartInitialYear) : dayjs().year()"
                         options:
-                              backgroundColor: "=props.cardBgColor ? props.cardBgColor : (themeOptions.dark === 'dark' ? '#232324' : 'white')"                       
+                          backgroundColor: "=props.cardBgColor ? props.cardBgColor : (themeOptions.dark === 'dark' ? '#232324' : 'white')"
+                        stylesheet: |
+                          .menu {
+                            top: -15px;
+                            right: -15px;
+                            transform: scale(0.95);
+                            transform-origin: top right;
+                          }              
                       slots:
                         grid:
                           - component: oh-chart-grid
@@ -270,43 +276,44 @@ widgets:
                               left: "40"
                               right: "20"
                               top: "40"
-                        xAxis:
-                          - component: oh-category-axis
-                            config:
-                              categoryType: year
-                              gridIndex: 0
-                              monthFormat: short
-                              name: " "
-                              axisLabel:
-                                color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
-                                fontSize: "=props.contentTextSize ? props.contentTextSize + 'px' : '12px'"                           
-                        yAxis:
-                          - component: oh-value-axis
-                            config:
-                              gridIndex: 0
-                              name: "=props.chartYUOM"
-                              nameTextStyle:
-                                color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
-                                fontSize: "=props.contentTextSize ? props.contentTextSize + 'px' : '12px'"                                    
-                              axisLabel:
-                                color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
-                                fontSize: "=props.contentTextSize ? props.contentTextSize + 'px' : '12px'"                              
                         series:
                           - component: oh-aggregate-series
                             config:
                               aggregationFunction: last
                               dimension1: month
                               gridIndex: 0
-                              item: "=props.chartItem"
+                              item: =props.chartItem
+                              name: "=props.chartSeriesName ? props.chartSeriesName : ''"
+                              itemStyle:
+                                color: "=props.chartBarColor ? props.chartBarColor : '#c95826'"
                               type: bar
                               xAxisIndex: 0
                               yAxisIndex: 0
-                              itemStyle:
-                                color: "=props.chartBarColor ? props.chartBarColor : '#409eff'"
                         tooltip:
                           - component: oh-chart-tooltip
                             config:
                               confine: true
+                        xAxis:
+                          - component: oh-category-axis
+                            config:
+                              axisLabel:
+                                color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
+                                fontSize: "=props.contentTextSize ? props.contentTextSize + 'px' : '12px'"
+                              categoryType: year
+                              gridIndex: 0
+                              monthFormat: short
+                              name: " "
+                        yAxis:
+                          - component: oh-value-axis
+                            config:
+                              axisLabel:
+                                color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
+                                fontSize: "=props.contentTextSize ? props.contentTextSize + 'px' : '12px'"
+                              gridIndex: 0
+                              name: =props.chartYUOM
+                              nameTextStyle:
+                                color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
+                                fontSize: "=props.contentTextSize ? props.contentTextSize + 'px' : '12px'"
         - component: f7-card-footer
           config:
             style:
