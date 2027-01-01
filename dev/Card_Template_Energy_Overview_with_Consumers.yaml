@@ -1,0 +1,678 @@
+version: 1
+widgets:
+  energy_consumption_breakdown:
+    tags:
+      - Verbrauch
+      - PV
+      - Energie
+      - Version 2.0
+      - Customizable Template
+    props:
+      parameters:
+        - description: "Input without 'px' (Default: none)"
+          label: Card Height
+          name: cardHeight
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - description: "Input without 'px' (Default: 20)"
+          label: Card Border Radius
+          name: cardBorderRadius
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
+          label: Card Border Color
+          name: cardBorderColor
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - description: "Input without 'px' (Default: 1)"
+          label: Card Border Size
+          name: cardBorderSize
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - description: Input like '#FFFFFF' or '#1a1c20' (Hex recommended for opacity)
+          label: Card Background Color
+          name: cardBgColor
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - default: true
+          description: Subtle vertical gradient overlay on card background
+          label: Card Background Gradient
+          name: cardBgGradientShow
+          required: false
+          type: BOOLEAN
+          groupName: cardGroup
+        - description: "Background opacity 0-100 without '%' (Default: 100)"
+          label: Card Background Opacity
+          name: cardBgOpacity
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - description: "Backdrop blur without 'px' for glass effect (Default: 0)"
+          label: Card Background Blur
+          name: cardBgBlur
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - default: false
+          label: Card Background Image - Show on Card
+          name: cardBgImageShow
+          required: false
+          type: BOOLEAN
+          groupName: cardGroup
+        - description: "Input file name for Background Image (uploaded to /static/ folder)"
+          label: Card Background Image
+          name: cardBgImage
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - default: false
+          label: Icon - Show on Card
+          name: iconShow
+          required: false
+          type: BOOLEAN
+          groupName: iconGroup
+        - description: "Use oh:, f7:, material: or iconify:iconSet:iconName"
+          label: Icon
+          name: iconName
+          required: false
+          type: TEXT
+          groupName: iconGroup
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
+          label: Icon Color
+          name: iconColor
+          required: false
+          type: TEXT
+          groupName: iconGroup
+        - description: "Input without 'px' (Default: 30)"
+          label: Icon Size
+          name: iconSize
+          required: false
+          type: TEXT
+          groupName: iconGroup
+        - default: true
+          label: Header - Show on Card
+          name: headerShow
+          required: false
+          type: BOOLEAN
+          groupName: headerGroup
+        - default: Verbrauch heute
+          description: Input Text to display on Header
+          label: Header
+          name: headerText
+          required: false
+          type: TEXT
+          groupName: headerGroup
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
+          label: Header Text Color
+          name: headerTextColor
+          required: false
+          type: TEXT
+          groupName: headerGroup
+        - description: "Input without 'px' (Default: 25)"
+          label: Header Text Size
+          name: headerTextSize
+          required: false
+          type: TEXT
+          groupName: headerGroup
+        - default: false
+          label: Footer - Show on Card
+          name: footerShow
+          required: false
+          type: BOOLEAN
+          groupName: footerGroup
+        - description: Input Text to display on Footer
+          label: Footer
+          name: footerText
+          required: false
+          type: TEXT
+          groupName: footerGroup
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
+          label: Footer Text Color
+          name: footerTextColor
+          required: false
+          type: TEXT
+          groupName: footerGroup
+        - description: "Input without 'px' (Default: 16)"
+          label: Footer Text Size
+          name: footerTextSize
+          required: false
+          type: TEXT
+          groupName: footerGroup
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
+          label: Content Text Color
+          name: contentTextColor
+          required: false
+          type: TEXT
+          groupName: contentGroup
+        - description: "Input without 'px' (Default: 14)"
+          label: Content Text Size
+          name: contentTextSize
+          required: false
+          type: TEXT
+          groupName: contentGroup
+        - context: item
+          label: Gesamtverbrauch Item (kWh)
+          name: totalItem
+          required: true
+          type: TEXT
+          groupName: main
+        - context: item
+          label: PV-Anteil Item (kWh)
+          name: pvItem
+          required: true
+          type: TEXT
+          groupName: main
+        - context: item
+          label: Netzbezug Item (kWh)
+          name: gridItem
+          required: true
+          type: TEXT
+          groupName: main
+        - default: Wärmepumpe
+          label: Verbraucher 1 Name
+          name: c1_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 1 Item
+          name: c1_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: E-Auto
+          label: Verbraucher 2 Name
+          name: c2_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 2 Item
+          name: c2_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Klimaanlage
+          label: Verbraucher 3 Name
+          name: c3_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 3 Item
+          name: c3_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Büros
+          label: Verbraucher 4 Name
+          name: c4_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 4 Item
+          name: c4_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Netzwerk
+          label: Verbraucher 5 Name
+          name: c5_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 5 Item
+          name: c5_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Lüftung
+          label: Verbraucher 6 Name
+          name: c6_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 6 Item
+          name: c6_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Kühlschrank
+          label: Verbraucher 7 Name
+          name: c7_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 7 Item
+          name: c7_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Kaffeemaschine
+          label: Verbraucher 8 Name
+          name: c8_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 8 Item
+          name: c8_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Wohnzimmer Medien
+          label: Verbraucher 9 Name
+          name: c9_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 9 Item
+          name: c9_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Wäsche & Geschirr
+          label: Verbraucher 10 Name
+          name: c10_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 10 Item
+          name: c10_item
+          required: false
+          type: TEXT
+          groupName: consumers
+        - default: Terrasse & Fahrräder
+          label: Verbraucher 11 Name
+          name: c11_label
+          required: false
+          type: TEXT
+          groupName: consumers
+        - context: item
+          label: Verbraucher 11 Item
+          name: c11_item
+          required: false
+          type: TEXT
+          groupName: consumers
+      parameterGroups:
+        - name: cardGroup
+          label: Card Settings
+          description: All settings to customize the card layout
+        - name: iconGroup
+          label: Icon Settings
+          description: All settings to customize the icon
+        - name: headerGroup
+          label: Header Settings
+          description: All settings to customize the header area
+        - name: footerGroup
+          label: Footer Settings
+          description: All settings to customize the footer area
+        - name: contentGroup
+          label: Content Settings
+          description: All settings to customize the content area
+        - name: main
+          label: Gesamt, PV & Netz
+        - name: consumers
+          label: Verbraucher (bis zu 11)
+    component: f7-card
+    config:
+      style:
+        --oh-bg-alpha: "=(props.cardBgOpacity !== undefined && props.cardBgOpacity !== '') ? (Math.max(0, Math.min(100, Number(props.cardBgOpacity))) / 100) : 1"
+        --oh-surface-base: "=props.cardBgColor || (themeOptions.dark === 'dark' ? '#1a1c20' : '#ffffff')"
+        --oh-surface: "=(props.cardBgOpacity !== undefined && props.cardBgOpacity !== '' && Number(props.cardBgOpacity) < 100) ? 'color-mix(in srgb, ' + (props.cardBgColor || (themeOptions.dark === 'dark' ? '#1a1c20' : '#ffffff')) + ' ' + Math.max(0, Math.min(100, Number(props.cardBgOpacity))) + '%, transparent)' : (props.cardBgColor || (themeOptions.dark === 'dark' ? '#1a1c20' : '#ffffff'))"
+        --oh-surface-muted: "=(themeOptions.dark === 'dark' ? '#252830' : '#eef1f5')"
+        --oh-surface-elevated: "=(themeOptions.dark === 'dark' ? '#22252c' : '#f6f7f9')"
+        --oh-border: "=props.cardBorderColor || (themeOptions.dark === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.11)')"
+        --oh-border-width: "=(props.cardBorderSize ? Number.parseInt(props.cardBorderSize, 10) : 1) + 'px'"
+        --oh-radius: "=(props.cardBorderRadius ? Number.parseInt(props.cardBorderRadius, 10) : 20) + 'px'"
+        --oh-text: "=props.contentTextColor || (themeOptions.dark === 'dark' ? '#eceef2' : '#181a1f')"
+        --oh-text-muted: "=(themeOptions.dark === 'dark' ? '#9aa0ab' : '#5f6672')"
+        --oh-header-color: "=props.headerTextColor || 'var(--oh-text)'"
+        --oh-header-size: "=(props.headerTextSize ? Number.parseInt(props.headerTextSize, 10) : 25) + 'px'"
+        --oh-footer-color: "=props.footerTextColor || 'var(--oh-text-muted)'"
+        --oh-footer-size: "=(props.footerTextSize ? Number.parseInt(props.footerTextSize, 10) : 16) + 'px'"
+        --f7-card-bg-color: var(--oh-surface)
+        --f7-card-border-radius: var(--oh-radius)
+        --f7-card-box-shadow: none
+        --f7-card-margin-horizontal: 4px
+        --f7-card-margin-vertical: 4px
+        --f7-card-outline-border-color: var(--oh-border)
+        backdrop-filter: "=(props.cardBgBlur && Number(props.cardBgBlur) > 0) ? ('blur(' + Number(props.cardBgBlur) + 'px)') : 'none'"
+        -webkit-backdrop-filter: "=(props.cardBgBlur && Number(props.cardBgBlur) > 0) ? ('blur(' + Number(props.cardBgBlur) + 'px)') : 'none'"
+        background-color: var(--oh-surface)
+        background-image: "=(props.cardBgImageShow && props.cardBgImage) ? ((themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(26,28,32,0.88) 0%, rgba(26,28,32,0.72) 100%), ' : 'linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.76) 100%), ') + 'url(/static/' + props.cardBgImage + ')') : (props.cardBgGradientShow === false ? 'none' : (themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.00) 65%)' : 'linear-gradient(180deg, rgba(15,23,42,0.03) 0%, rgba(15,23,42,0.00) 65%)'))"
+        border: var(--oh-border-width) solid var(--oh-border)
+        border-radius: var(--oh-radius)
+        box-sizing: border-box
+        color: var(--oh-text)
+        display: flex
+        flex-direction: column
+        font-size: "=(props.contentTextSize ? Number.parseInt(props.contentTextSize, 10) : 14) + 'px'"
+        font-variant-numeric: tabular-nums
+        height: "=props.cardHeight ? Number.parseInt(props.cardHeight, 10) + 'px' : 'auto'"
+        overflow: hidden
+    slots:
+      default:
+        - component: f7-card-header
+          config:
+            visible: "=!(props.headerShow === false || props.headerShow === 'false')"
+            style:
+              --f7-card-header-border-color: transparent
+              --f7-card-header-font-size: var(--oh-header-size)
+              --f7-card-header-font-weight: 600
+              --f7-card-header-min-height: 35px
+              --f7-card-header-text-color: var(--oh-header-color)
+              align-items: center
+              border-bottom: 1px solid var(--oh-border)
+              box-sizing: border-box
+              flex-shrink: 0
+              font-variant-numeric: tabular-nums
+              justify-content: flex-start
+              letter-spacing: -0.01em
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              padding: 13px 20px
+          slots:
+            default:
+              - component: oh-icon
+                config:
+                  icon: "=props.iconName || 'f7:bolt_fill'"
+                  style:
+                    color: "=props.iconColor || 'var(--oh-text)'"
+                    padding-right: 10px
+                  visible: "=props.iconShow == 'true' || props.iconShow === true"
+                  width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
+              - component: Label
+                config:
+                  text: "=(props.headerText || 'Verbrauch heute') + ' · ' + (Number.parseFloat(items[props.totalItem]?.state) || 0).toFixed(2).replace('.', ',') + ' kWh'"
+        - component: f7-card-content
+          config:
+            style:
+              box-sizing: border-box
+              flex: 1 1 auto
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              min-width: 0
+              overflow: visible
+              padding: 18px 20px 20px 20px
+              width: 100%
+          slots:
+            default:
+              - component: f7-block
+                config:
+                  style:
+                    display: flex
+                    justify-content: space-between
+                    align-items: flex-end
+                    margin: 0 0 10px 0
+                    padding: 0
+                slots:
+                  default:
+                    - component: f7-block
+                      config:
+                        style:
+                          margin: 0
+                          padding: 0
+                      slots:
+                        default:
+                          - component: Label
+                            config:
+                              text: "=(Number.parseFloat(items[props.totalItem]?.state) > 0 ? Math.round((Number.parseFloat(items[props.pvItem]?.state) || 0) * 100 / Number.parseFloat(items[props.totalItem].state)) : 0) + ' %'"
+                              style:
+                                color: "#63b359"
+                                font-size: 32px
+                                font-variant-numeric: tabular-nums
+                                font-weight: 700
+                                line-height: 1.05
+                          - component: Label
+                            config:
+                              text: "='aus PV · ' + (Number.parseFloat(items[props.pvItem]?.state) || 0).toFixed(1) + ' kWh'"
+                              style:
+                                color: var(--oh-text-muted)
+                                font-size: 13px
+                                margin-top: 2px
+                    - component: f7-block
+                      config:
+                        style:
+                          margin: 0
+                          padding: 0
+                          text-align: right
+                      slots:
+                        default:
+                          - component: Label
+                            config:
+                              text: "=(Number.parseFloat(items[props.totalItem]?.state) > 0 ? Math.round((Number.parseFloat(items[props.gridItem]?.state) || 0) * 100 / Number.parseFloat(items[props.totalItem].state)) : 0) + ' %'"
+                              style:
+                                color: "#e05a47"
+                                font-size: 32px
+                                font-variant-numeric: tabular-nums
+                                font-weight: 700
+                                line-height: 1.05
+                          - component: Label
+                            config:
+                              text: "='aus dem Netz · ' + (Number.parseFloat(items[props.gridItem]?.state) || 0).toFixed(1) + ' kWh'"
+                              style:
+                                color: var(--oh-text-muted)
+                                font-size: 13px
+                                margin-top: 2px
+              - component: f7-block
+                config:
+                  style:
+                    display: flex
+                    gap: 3px
+                    height: 12px
+                    margin: 0 0 22px 0
+                    padding: 0
+                    width: 100%
+                slots:
+                  default:
+                    - component: f7-block
+                      config:
+                        style:
+                          background-color: "#b5d6a7"
+                          border-radius: 6px
+                          flex-grow: "=Number.parseFloat(items[props.pvItem]?.state) || 0"
+                          margin: 0
+                          padding: 0
+                    - component: f7-block
+                      config:
+                        style:
+                          background-color: "#dfa09e"
+                          border-radius: 6px
+                          flex-grow: "=Number.parseFloat(items[props.gridItem]?.state) || 0"
+                          margin: 0
+                          padding: 0
+              - component: Label
+                config:
+                  text: Verbraucher
+                  style:
+                    color: var(--oh-text-muted)
+                    display: block
+                    font-size: 14px
+                    font-weight: 500
+                    margin-bottom: 10px
+              - component: f7-block
+                config:
+                  style:
+                    display: flex
+                    gap: 2px
+                    height: 22px
+                    margin: 0 0 18px 0
+                    padding: 0
+                    width: 100%
+                slots:
+                  default:
+                    - component: oh-repeater
+                      config:
+                        for: item
+                        sourceType: array
+                        fragment: true
+                        in:
+                          - color: "#eeb458"
+                            val: "=props.c1_item ? (Number.parseFloat(items[props.c1_item]?.state) || 0) : 0"
+                          - color: "#66a59c"
+                            val: "=props.c2_item ? (Number.parseFloat(items[props.c2_item]?.state) || 0) : 0"
+                          - color: "#6fb1e5"
+                            val: "=props.c3_item ? (Number.parseFloat(items[props.c3_item]?.state) || 0) : 0"
+                          - color: "#c39bd3"
+                            val: "=props.c4_item ? (Number.parseFloat(items[props.c4_item]?.state) || 0) : 0"
+                          - color: "#9fa8da"
+                            val: "=props.c5_item ? (Number.parseFloat(items[props.c5_item]?.state) || 0) : 0"
+                          - color: "#8ecbc2"
+                            val: "=props.c6_item ? (Number.parseFloat(items[props.c6_item]?.state) || 0) : 0"
+                          - color: "#aebbc5"
+                            val: "=props.c7_item ? (Number.parseFloat(items[props.c7_item]?.state) || 0) : 0"
+                          - color: "#b5a8a1"
+                            val: "=props.c8_item ? (Number.parseFloat(items[props.c8_item]?.state) || 0) : 0"
+                          - color: "#d68eb0"
+                            val: "=props.c9_item ? (Number.parseFloat(items[props.c9_item]?.state) || 0) : 0"
+                          - color: "#b5d17d"
+                            val: "=props.c10_item ? (Number.parseFloat(items[props.c10_item]?.state) || 0) : 0"
+                          - color: "#f5ea76"
+                            val: "=props.c11_item ? (Number.parseFloat(items[props.c11_item]?.state) || 0) : 0"
+                          - color: "#e0e0e0"
+                            val: "=Math.max(0, (Number.parseFloat(items[props.totalItem]?.state) || 0) - ((props.c1_item ? Number.parseFloat(items[props.c1_item]?.state) || 0 : 0) + (props.c2_item ? Number.parseFloat(items[props.c2_item]?.state) || 0 : 0) + (props.c3_item ? Number.parseFloat(items[props.c3_item]?.state) || 0 : 0) + (props.c4_item ? Number.parseFloat(items[props.c4_item]?.state) || 0 : 0) + (props.c5_item ? Number.parseFloat(items[props.c5_item]?.state) || 0 : 0) + (props.c6_item ? Number.parseFloat(items[props.c6_item]?.state) || 0 : 0) + (props.c7_item ? Number.parseFloat(items[props.c7_item]?.state) || 0 : 0) + (props.c8_item ? Number.parseFloat(items[props.c8_item]?.state) || 0 : 0) + (props.c9_item ? Number.parseFloat(items[props.c9_item]?.state) || 0 : 0) + (props.c10_item ? Number.parseFloat(items[props.c10_item]?.state) || 0 : 0) + (props.c11_item ? Number.parseFloat(items[props.c11_item]?.state) || 0 : 0)))"
+                      slots:
+                        default:
+                          - component: f7-block
+                            config:
+                              visible: "=loop.item.val > 0"
+                              style:
+                                background-color: =loop.item.color
+                                border-radius: 4px
+                                flex-grow: =loop.item.val
+                                margin: 0
+                                padding: 0
+              - component: f7-block
+                config:
+                  style:
+                    display: grid
+                    grid-template-columns: repeat(2, minmax(0, 1fr))
+                    column-gap: 28px
+                    row-gap: 10px
+                    margin: 0
+                    padding: 0
+                slots:
+                  default:
+                    - component: oh-repeater
+                      config:
+                        for: row
+                        sourceType: array
+                        fragment: true
+                        in:
+                          - name: "=props.c1_label || 'Wärmepumpe'"
+                            color: "#eeb458"
+                            val: "=props.c1_item ? (Number.parseFloat(items[props.c1_item]?.state) || 0) : 0"
+                          - name: "=props.c7_label || 'Kühlschrank'"
+                            color: "#aebbc5"
+                            val: "=props.c7_item ? (Number.parseFloat(items[props.c7_item]?.state) || 0) : 0"
+                          - name: "=props.c2_label || 'E-Auto'"
+                            color: "#66a59c"
+                            val: "=props.c2_item ? (Number.parseFloat(items[props.c2_item]?.state) || 0) : 0"
+                          - name: "=props.c8_label || 'Kaffeemaschine'"
+                            color: "#b5a8a1"
+                            val: "=props.c8_item ? (Number.parseFloat(items[props.c8_item]?.state) || 0) : 0"
+                          - name: "=props.c3_label || 'Klimaanlage'"
+                            color: "#6fb1e5"
+                            val: "=props.c3_item ? (Number.parseFloat(items[props.c3_item]?.state) || 0) : 0"
+                          - name: "=props.c9_label || 'Wohnzimmer Medien'"
+                            color: "#d68eb0"
+                            val: "=props.c9_item ? (Number.parseFloat(items[props.c9_item]?.state) || 0) : 0"
+                          - name: "=props.c4_label || 'Büros'"
+                            color: "#c39bd3"
+                            val: "=props.c4_item ? (Number.parseFloat(items[props.c4_item]?.state) || 0) : 0"
+                          - name: "=props.c10_label || 'Wäsche & Geschirr'"
+                            color: "#b5d17d"
+                            val: "=props.c10_item ? (Number.parseFloat(items[props.c10_item]?.state) || 0) : 0"
+                          - name: "=props.c5_label || 'Netzwerk'"
+                            color: "#9fa8da"
+                            val: "=props.c5_item ? (Number.parseFloat(items[props.c5_item]?.state) || 0) : 0"
+                          - name: "=props.c11_label || 'Terrasse & Fahrräder'"
+                            color: "#f5ea76"
+                            val: "=props.c11_item ? (Number.parseFloat(items[props.c11_item]?.state) || 0) : 0"
+                          - name: "=props.c6_label || 'Lüftung'"
+                            color: "#8ecbc2"
+                            val: "=props.c6_item ? (Number.parseFloat(items[props.c6_item]?.state) || 0) : 0"
+                          - name: Nicht gemessen
+                            color: "#e0e0e0"
+                            val: "=Math.max(0, (Number.parseFloat(items[props.totalItem]?.state) || 0) - ((props.c1_item ? Number.parseFloat(items[props.c1_item]?.state) || 0 : 0) + (props.c2_item ? Number.parseFloat(items[props.c2_item]?.state) || 0 : 0) + (props.c3_item ? Number.parseFloat(items[props.c3_item]?.state) || 0 : 0) + (props.c4_item ? Number.parseFloat(items[props.c4_item]?.state) || 0 : 0) + (props.c5_item ? Number.parseFloat(items[props.c5_item]?.state) || 0 : 0) + (props.c6_item ? Number.parseFloat(items[props.c6_item]?.state) || 0 : 0) + (props.c7_item ? Number.parseFloat(items[props.c7_item]?.state) || 0 : 0) + (props.c8_item ? Number.parseFloat(items[props.c8_item]?.state) || 0 : 0) + (props.c9_item ? Number.parseFloat(items[props.c9_item]?.state) || 0 : 0) + (props.c10_item ? Number.parseFloat(items[props.c10_item]?.state) || 0 : 0) + (props.c11_item ? Number.parseFloat(items[props.c11_item]?.state) || 0 : 0)))"
+                      slots:
+                        default:
+                          - component: f7-block
+                            config:
+                              style:
+                                align-items: center
+                                display: grid
+                                grid-template-columns: 12px 1fr auto 36px
+                                column-gap: 8px
+                                margin: 0
+                                padding: 0
+                            slots:
+                              default:
+                                - component: f7-block
+                                  config:
+                                    style:
+                                      background-color: =loop.row.color
+                                      border-radius: 50%
+                                      height: 10px
+                                      margin: 0
+                                      padding: 0
+                                      width: 10px
+                                - component: Label
+                                  config:
+                                    text: =loop.row.name
+                                    style:
+                                      color: var(--oh-text)
+                                      font-size: 13px
+                                      overflow: hidden
+                                      text-overflow: ellipsis
+                                      white-space: nowrap
+                                - component: Label
+                                  config:
+                                    text: "=loop.row.val.toFixed(2) + ' kWh'"
+                                    style:
+                                      color: var(--oh-text)
+                                      font-size: 13px
+                                      font-variant-numeric: tabular-nums
+                                      font-weight: 700
+                                      text-align: right
+                                - component: Label
+                                  config:
+                                    text: "=(Number.parseFloat(items[props.totalItem]?.state) > 0 ? Math.round(loop.row.val * 100 / Number.parseFloat(items[props.totalItem].state)) : 0) + ' %'"
+                                    style:
+                                      color: var(--oh-text-muted)
+                                      font-size: 13px
+                                      font-variant-numeric: tabular-nums
+                                      text-align: right
+        - component: f7-card-footer
+          config:
+            visible: "=props.footerShow == 'true' || props.footerShow === true"
+            style:
+              --f7-card-footer-border-color: transparent
+              --f7-card-footer-font-size: var(--oh-footer-size)
+              --f7-card-footer-font-weight: 500
+              --f7-card-footer-min-height: "=props.footerShow == 'true' || props.footerShow === true ? '20px' : '0px'"
+              --f7-card-footer-text-color: var(--oh-footer-color)
+              align-items: center
+              border-top: 1px solid var(--oh-border)
+              box-sizing: border-box
+              flex-shrink: 0
+              font-variant-numeric: tabular-nums
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              padding: 11px 20px
+              position: relative
+              z-index: 1
+          slots:
+            default:
+              - component: Label
+                config:
+                  text: "=props.footerText || 'Footer'"
