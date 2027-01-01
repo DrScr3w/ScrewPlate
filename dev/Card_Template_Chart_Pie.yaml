@@ -2,10 +2,10 @@ version: 1
 widgets:
   Card_Template_Chart_Pie:
     tags:
-      - Version 2.0
       - Card Template Chart Pie
       - Customizable Template
       - ScrewPlate
+      - Version 2.3
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"
@@ -20,7 +20,7 @@ widgets:
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Card Border Color
           name: cardBorderColor
           required: false
@@ -32,14 +32,14 @@ widgets:
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: "Input like '#FFFFFF' or '#1a1c20' (Hex recommended for opacity)"
+        - description: Input like '#FFFFFF' or '#1a1c20' (Hex recommended for opacity)
           label: Card Background Color
           name: cardBgColor
           required: false
           type: TEXT
           groupName: cardGroup
         - default: true
-          description: "Subtle vertical gradient overlay on card background"
+          description: Subtle vertical gradient overlay on card background
           label: Card Background Gradient
           name: cardBgGradientShow
           required: false
@@ -63,7 +63,7 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: cardGroup
-        - description: "Input file name for Background Image (uploaded to /static/ folder)"
+        - description: Input file name for Background Image (uploaded to /static/ folder)
           label: Card Background Image
           name: cardBgImage
           required: false
@@ -81,7 +81,7 @@ widgets:
           required: false
           type: TEXT
           groupName: iconGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Icon Color
           name: iconColor
           required: false
@@ -99,13 +99,13 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: headerGroup
-        - description: "Input Text to display on Header"
+        - description: Input Text to display on Header
           label: Header
           name: headerText
           required: false
           type: TEXT
           groupName: headerGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Header Text Color
           name: headerTextColor
           required: false
@@ -123,13 +123,13 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: footerGroup
-        - description: "Input Text to display on Footer"
+        - description: Input Text to display on Footer
           label: Footer
           name: footerText
           required: false
           type: TEXT
           groupName: footerGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Footer Text Color
           name: footerTextColor
           required: false
@@ -141,7 +141,7 @@ widgets:
           required: false
           type: TEXT
           groupName: footerGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Content Text Color
           name: contentTextColor
           required: false
@@ -159,7 +159,7 @@ widgets:
           required: false
           type: TEXT
           groupName: contentGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Content Icon Color
           name: contentIconColor
           required: false
@@ -197,9 +197,9 @@ widgets:
         --oh-radius: "=(props.cardBorderRadius ? Number.parseInt(props.cardBorderRadius, 10) : 20) + 'px'"
         --oh-text: "=props.contentTextColor || (themeOptions.dark === 'dark' ? '#eceef2' : '#181a1f')"
         --oh-text-muted: "=(themeOptions.dark === 'dark' ? '#9aa0ab' : '#5f6672')"
-        --oh-header-color: "=props.headerTextColor || 'var(--oh-text)'"
+        --oh-header-color: =props.headerTextColor || 'var(--oh-text)'
         --oh-header-size: "=(props.headerTextSize ? Number.parseInt(props.headerTextSize, 10) : 25) + 'px'"
-        --oh-footer-color: "=props.footerTextColor || 'var(--oh-text-muted)'"
+        --oh-footer-color: =props.footerTextColor || 'var(--oh-text-muted)'
         --oh-footer-size: "=(props.footerTextSize ? Number.parseInt(props.footerTextSize, 10) : 16) + 'px'"
         --f7-card-bg-color: var(--oh-surface)
         --f7-card-border-radius: var(--oh-radius)
@@ -211,7 +211,7 @@ widgets:
         -webkit-backdrop-filter: "=(props.cardBgBlur && Number(props.cardBgBlur) > 0) ? ('blur(' + Number(props.cardBgBlur) + 'px)') : 'none'"
         background-color: var(--oh-surface)
         background-image: "=(props.cardBgImageShow && props.cardBgImage) ? ((themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(26,28,32,0.88) 0%, rgba(26,28,32,0.72) 100%), ' : 'linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.76) 100%), ') + 'url(/static/' + props.cardBgImage + ')') : (props.cardBgGradientShow === false ? 'none' : (themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.00) 65%)' : 'linear-gradient(180deg, rgba(15,23,42,0.03) 0%, rgba(15,23,42,0.00) 65%)'))"
-        border: "var(--oh-border-width) solid var(--oh-border)"
+        border: var(--oh-border-width) solid var(--oh-border)
         border-radius: var(--oh-radius)
         box-sizing: border-box
         color: var(--oh-text)
@@ -229,26 +229,26 @@ widgets:
               --f7-card-header-font-weight: 600
               --f7-card-header-min-height: "=props.headerShow ? '35px' : '0px'"
               --f7-card-header-text-color: var(--oh-header-color)
-              border-bottom: "1px solid var(--oh-border)"
+              border-bottom: 1px solid var(--oh-border)
               box-sizing: border-box
               font-variant-numeric: tabular-nums
               justify-content: flex-start
-              letter-spacing: "-0.01em"
+              letter-spacing: -0.01em
               margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
               padding: 13px 20px
           slots:
             default:
               - component: oh-icon
                 config:
-                  icon: "=props.iconName || 'f7:house'"
+                  icon: =props.iconName || 'f7:house'
                   style:
-                    color: "=props.iconColor || 'var(--oh-text)'"
+                    color: =props.iconColor || 'var(--oh-text)'
                     padding-right: 10px
                   visible: =props.iconShow
                   width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
               - component: Label
                 config:
-                  text: "=props.headerText || 'Header'"
+                  text: =props.headerText || 'Header'
                   visible: =props.headerShow
         - component: f7-card-content
           config:
@@ -277,12 +277,24 @@ widgets:
                     width: 100%
                 slots:
                   default:
+                    # DARK MODE CHART
                     - component: oh-chart
                       config:
+                        visible: "=themeOptions.dark === 'dark'"
                         height: 420px
                         options:
                           backgroundColor: transparent
-                        width: 660px
+                          color:
+                            - "#64748b"
+                            - "#5b94f0"
+                            - "#9ca371"
+                            - "#e5cb63"
+                            - "#cc372b"
+                            - "#8b5cf6"
+                            - "#14b8a6"
+                            - "#f97316"
+                            - "#6366f1"
+                        width: 100%
                       slots:
                         series:
                           - component: oh-data-series
@@ -292,34 +304,49 @@ widgets:
                                   selected: false
                                   value: =Number(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]).toFixed(0)
                               itemStyle:
-                                borderColor: "#a4463e"
-                                borderWidth: 2
-                                color: "#262626"
+                                borderColor: "rgba(255,255,255,0.10)"
+                                borderWidth: 1
+                                color: "#22252c"
+                                shadowBlur: 12
+                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowOffsetY: 4
                               label:
-                                backgroundColor: "#262626"
-                                borderColor: "#a4463e"
-                                borderRadius: 4
-                                borderWidth: 2
-                                color: "#edddd4"
-                                fontSize: 20
+                                show: true
+                                backgroundColor: "#22252c"
+                                borderColor: "rgba(255,255,255,0.10)"
+                                borderRadius: 16
+                                borderWidth: 1
+                                color: "#eceef2"
+                                fontSize: 18
                                 formatter: |-
-                                  {b| {b} }
+                                  {b|{b}}
                                   {per|{c} kWh}
-                                lineHeight: 28
+                                lineHeight: 26
+                                padding:
+                                  - 10
+                                  - 16
                                 position: center
                                 rich:
+                                  b:
+                                    align: center
+                                    color: "#eceef2"
+                                    fontSize: 18
+                                    fontWeight: 600
+                                    lineHeight: 24
                                   per:
                                     align: center
-                                    backgroundColor: "#262626"
-                                    borderRadius: 4
-                                    color: "#edddd4"
-                                    fontSize: 16
+                                    color: "#9aa0ab"
+                                    fontSize: 15
+                                    fontWeight: 500
+                                    lineHeight: 20
                                     padding:
-                                      - 3
-                                      - 4
+                                      - 2
+                                      - 0
+                                shadowBlur: 12
+                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowOffsetY: 4
                               labelLine:
-                                lineStyle:
-                                  width: 2
+                                show: false
                               radius:
                                 - 0%
                                 - 40%
@@ -355,38 +382,214 @@ widgets:
                                 - name: HWR
                                   selected: false
                                   value: =(items.VI_PowerConsumption_hwr_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
-                              label:
-                                alignTo: labelLine
-                                backgroundColor: "#262626"
-                                borderColor: "#a4463e"
-                                borderRadius: 4
+                              itemStyle:
+                                borderColor: "#1a1c20"
+                                borderRadius: 6
                                 borderWidth: 2
-                                distanceToLabelLine: 2
+                                shadowBlur: 12
+                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowOffsetY: 4
+                              label:
+                                show: true
+                                alignTo: labelLine
+                                backgroundColor: "#22252c"
+                                borderColor: "rgba(255,255,255,0.10)"
+                                borderRadius: 16
+                                borderWidth: 1
+                                color: "#eceef2"
+                                distanceToLabelLine: 6
                                 formatter: |-
                                   {b|{b}}
                                   {per|{d} %}
-                                height: 50
                                 minMargin: 10
+                                padding:
+                                  - 8
+                                  - 12
                                 position: outside
                                 rich:
                                   b:
                                     align: center
-                                    color: "#edddd4"
-                                    fontSize: 19
-                                    lineHeight: 25
+                                    color: "#eceef2"
+                                    fontSize: 15
+                                    fontWeight: 600
+                                    lineHeight: 20
                                   per:
                                     align: center
-                                    backgroundColor: "#262626"
-                                    borderRadius: 4
-                                    color: "#edddd4"
-                                    fontSize: 19
+                                    color: "#9aa0ab"
+                                    fontSize: 14
+                                    fontWeight: 500
+                                    lineHeight: 18
                                     padding:
                                       - 2
-                                      - 2
-                                width: 80
+                                      - 0
+                                shadowBlur: 12
+                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowOffsetY: 4
                               labelLine:
+                                show: true
                                 lineStyle:
-                                  width: 2
+                                  color: "rgba(255,255,255,0.25)"
+                                  width: 1.5
+                              radius:
+                                - 45%
+                                - 65%
+                              roseType: area
+                              selectedMode: false
+                              startAngle: 100
+                              type: pie
+                    # LIGHT MODE CHART
+                    - component: oh-chart
+                      config:
+                        visible: "=themeOptions.dark !== 'dark'"
+                        height: 420px
+                        options:
+                          backgroundColor: transparent
+                          color:
+                            - "#64748b"
+                            - "#5b94f0"
+                            - "#9ca371"
+                            - "#e5cb63"
+                            - "#cc372b"
+                            - "#8b5cf6"
+                            - "#14b8a6"
+                            - "#f97316"
+                            - "#6366f1"
+                        width: 100%
+                      slots:
+                        series:
+                          - component: oh-data-series
+                            config:
+                              data:
+                                - name: Verbrauch
+                                  selected: false
+                                  value: =Number(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]).toFixed(0)
+                              itemStyle:
+                                borderColor: "rgba(15,23,42,0.11)"
+                                borderWidth: 1
+                                color: "#f6f7f9"
+                                shadowBlur: 12
+                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowOffsetY: 4
+                              label:
+                                show: true
+                                backgroundColor: "#f6f7f9"
+                                borderColor: "rgba(15,23,42,0.11)"
+                                borderRadius: 16
+                                borderWidth: 1
+                                color: "#181a1f"
+                                fontSize: 18
+                                formatter: |-
+                                  {b|{b}}
+                                  {per|{c} kWh}
+                                lineHeight: 26
+                                padding:
+                                  - 10
+                                  - 16
+                                position: center
+                                rich:
+                                  b:
+                                    align: center
+                                    color: "#181a1f"
+                                    fontSize: 18
+                                    fontWeight: 600
+                                    lineHeight: 24
+                                  per:
+                                    align: center
+                                    color: "#5f6672"
+                                    fontSize: 15
+                                    fontWeight: 500
+                                    lineHeight: 20
+                                    padding:
+                                      - 2
+                                      - 0
+                                shadowBlur: 12
+                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowOffsetY: 4
+                              labelLine:
+                                show: false
+                              radius:
+                                - 0%
+                                - 40%
+                              selectedMode: false
+                              type: pie
+                          - component: oh-data-series
+                            config:
+                              data:
+                                - name: n/a
+                                  selected: false
+                                  value: =((items.Oh_Item_Power_UNDEF_Consumption_Monthly.state.split(" ")[0])*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: WZI
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_livingroom_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: EZI
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_diningroom_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: KZI
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_kidsroom_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: SZI
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_bedroom_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: Küche
+                                  selected: false
+                                  value: =0
+                                - name: Bad
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_bad_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: Büro
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_office_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                                - name: HWR
+                                  selected: false
+                                  value: =(items.VI_PowerConsumption_hwr_thisMonth.state.split(" ")[0]*100/(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]))
+                              itemStyle:
+                                borderColor: "#ffffff"
+                                borderRadius: 6
+                                borderWidth: 2
+                                shadowBlur: 12
+                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowOffsetY: 4
+                              label:
+                                show: true
+                                alignTo: labelLine
+                                backgroundColor: "#f6f7f9"
+                                borderColor: "rgba(15,23,42,0.11)"
+                                borderRadius: 16
+                                borderWidth: 1
+                                color: "#181a1f"
+                                distanceToLabelLine: 6
+                                formatter: |-
+                                  {b|{b}}
+                                  {per|{d} %}
+                                minMargin: 10
+                                padding:
+                                  - 8
+                                  - 12
+                                position: outside
+                                rich:
+                                  b:
+                                    align: center
+                                    color: "#181a1f"
+                                    fontSize: 15
+                                    fontWeight: 600
+                                    lineHeight: 20
+                                  per:
+                                    align: center
+                                    color: "#5f6672"
+                                    fontSize: 14
+                                    fontWeight: 500
+                                    lineHeight: 18
+                                    padding:
+                                      - 2
+                                      - 0
+                                shadowBlur: 12
+                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowOffsetY: 4
+                              labelLine:
+                                show: true
+                                lineStyle:
+                                  color: "rgba(15,23,42,0.28)"
+                                  width: 1.5
                               radius:
                                 - 45%
                                 - 65%
@@ -403,7 +606,7 @@ widgets:
               --f7-card-footer-font-weight: 500
               --f7-card-footer-min-height: "=props.footerShow ? '20px' : '0px'"
               --f7-card-footer-text-color: var(--oh-footer-color)
-              border-top: "1px solid var(--oh-border)"
+              border-top: 1px solid var(--oh-border)
               box-sizing: border-box
               flex-shrink: 0
               font-variant-numeric: tabular-nums
@@ -415,4 +618,4 @@ widgets:
             default:
               - component: Label
                 config:
-                  text: "=props.footerText || 'Footer'"
+                  text: =props.footerText || 'Footer'
