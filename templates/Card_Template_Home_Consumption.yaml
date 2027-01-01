@@ -4,7 +4,7 @@ widgets:
     tags:
       - Card Template Home Consumption
       - Customizable Template
-      - Version 2.4
+      - Version 2.5
       - ScrewPlate
     props:
       parameters:
@@ -670,7 +670,7 @@ widgets:
                                           xlink:href: "#path8"
                           - component: f7-row
                             config:
-                              d: M 75,52 H 265 V 100
+                              d: M 75,50 H 265 V 100
                               fill: none
                               id: path9
                               stroke: rgb(91, 148, 240)
@@ -680,7 +680,7 @@ widgets:
                               visible: "=props.itemMainWaterConsumption ? true : false"
                           - component: f7-row
                             config:
-                              d: M 515,34 H 325 V 100
+                              d: M 515,50 H 325 V 100
                               fill: none
                               id: path10
                               stroke: rgb(156, 163, 113)
