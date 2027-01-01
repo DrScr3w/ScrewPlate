@@ -4,7 +4,7 @@ widgets:
     tags:
       - Card Device Washer and Dryer
       - Customizable Template
-      - Version 0.4
+      - Version 2.0
       - ScrewPlate
     props:
       parameters:
@@ -14,7 +14,7 @@ widgets:
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: "Input without 'px' (Default: 20px)"
+        - description: "Input without 'px' (Default: 20)"
           label: Card Border Radius
           name: cardBorderRadius
           required: false
@@ -26,15 +26,34 @@ widgets:
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: "Input without 'px' (Default: 3px)"
+        - description: "Input without 'px' (Default: 1)"
           label: Card Border Size
           name: cardBorderSize
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
+        - description: Input like '#FFFFFF' or '#1a1c20' (Hex recommended for opacity)
           label: Card Background Color
           name: cardBgColor
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - default: true
+          description: Subtle vertical gradient overlay on card background
+          label: Card Background Gradient
+          name: cardBgGradientShow
+          required: false
+          type: BOOLEAN
+          groupName: cardGroup
+        - description: "Background opacity 0-100 without '%' (Default: 100)"
+          label: Card Background Opacity
+          name: cardBgOpacity
+          required: false
+          type: TEXT
+          groupName: cardGroup
+        - description: "Backdrop blur without 'px' for glass effect (Default: 0)"
+          label: Card Background Blur
+          name: cardBgBlur
           required: false
           type: TEXT
           groupName: cardGroup
@@ -44,7 +63,7 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: cardGroup
-        - description: Input file name for Background Image (uploaded to /html/ folder)
+        - description: "Input file name for Background Image (uploaded to /static/ folder)"
           label: Card Background Image
           name: cardBgImage
           required: false
@@ -56,7 +75,7 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: iconGroup
-        - description: Use oh:iconName (openHAB icon), f7:iconName (Framework7 icon), material:iconName (Material icon) or iconify:iconSet:iconName
+        - description: "Use oh:, f7:, material: or iconify:iconSet:iconName"
           label: Icon
           name: iconName
           required: false
@@ -68,7 +87,7 @@ widgets:
           required: false
           type: TEXT
           groupName: iconGroup
-        - description: "Input without 'px' (Default: 30px)"
+        - description: "Input without 'px' (Default: 30)"
           label: Icon Size
           name: iconSize
           required: false
@@ -92,7 +111,7 @@ widgets:
           required: false
           type: TEXT
           groupName: headerGroup
-        - description: "Input without 'px' (Default: 25px)"
+        - description: "Input without 'px' (Default: 25)"
           label: Header Text Size
           name: headerTextSize
           required: false
@@ -116,7 +135,7 @@ widgets:
           required: false
           type: TEXT
           groupName: footerGroup
-        - description: "Input without 'px' (Default: 16px)"
+        - description: "Input without 'px' (Default: 16)"
           label: Footer Text Size
           name: footerTextSize
           required: false
@@ -128,13 +147,13 @@ widgets:
           required: false
           type: TEXT
           groupName: contentGroup
-        - description: "Input without 'px' (Default: 18px)"
+        - description: "Input without 'px' (Default: 18)"
           label: Content Text Size
           name: contentTextSize
           required: false
           type: TEXT
           groupName: contentGroup
-        - description: "Input without 'px' (Default: 30px)"
+        - description: "Input without 'px' (Default: 30)"
           label: Content Icon Size
           name: contentIconSize
           required: false
@@ -154,6 +173,7 @@ widgets:
           groupName: customGroup
         - context: item
           description: Item for Washer State
+          label: Washer State Item
           name: deviceItemState
           required: false
           type: TEXT
@@ -178,6 +198,7 @@ widgets:
           groupName: customGroup
         - context: item
           description: Item for Washer Runtime (If no element is set, use fixed runtime)
+          label: Washer Runtime Item
           name: deviceItemRuntime
           required: false
           type: TEXT
@@ -194,7 +215,7 @@ widgets:
           required: false
           type: TEXT
           groupName: customGroup
-        - description: "Input without 'px' (Default: 20px)"
+        - description: "Input without 'px' (Default: 20)"
           label: Device State Text Size
           name: deviceStateTextSize
           required: false
@@ -212,7 +233,7 @@ widgets:
           description: All settings to customize the header area
         - name: footerGroup
           label: Footer Settings
-          description: All settings to customize the content area
+          description: All settings to customize the footer area
         - name: contentGroup
           label: Content Settings
           description: All settings to customize the content area
@@ -222,58 +243,94 @@ widgets:
     component: f7-card
     config:
       style:
-        --f7-card-bg-color: "=props.cardBgColor ? props.cardBgColor : (themeOptions.dark === 'dark' ? '#232324' : 'white')"
-        --f7-card-border-radius: "=props.cardBorderRadius ? props.cardBorderRadius + 'px' : '20px'"
+        --oh-bg-alpha: "=(props.cardBgOpacity !== undefined && props.cardBgOpacity !== '') ? (Math.max(0, Math.min(100, Number(props.cardBgOpacity))) / 100) : 1"
+        --oh-surface-base: "=props.cardBgColor || (themeOptions.dark === 'dark' ? '#1a1c20' : '#ffffff')"
+        --oh-surface: "=(props.cardBgOpacity !== undefined && props.cardBgOpacity !== '' && Number(props.cardBgOpacity) < 100) ? 'color-mix(in srgb, ' + (props.cardBgColor || (themeOptions.dark === 'dark' ? '#1a1c20' : '#ffffff')) + ' ' + Math.max(0, Math.min(100, Number(props.cardBgOpacity))) + '%, transparent)' : (props.cardBgColor || (themeOptions.dark === 'dark' ? '#1a1c20' : '#ffffff'))"
+        --oh-surface-muted: "=(themeOptions.dark === 'dark' ? '#252830' : '#eef1f5')"
+        --oh-surface-elevated: "=(themeOptions.dark === 'dark' ? '#22252c' : '#f6f7f9')"
+        --oh-border: "=props.cardBorderColor || (themeOptions.dark === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.11)')"
+        --oh-border-width: "=(props.cardBorderSize ? Number.parseInt(props.cardBorderSize, 10) : 1) + 'px'"
+        --oh-radius: "=(props.cardBorderRadius ? Number.parseInt(props.cardBorderRadius, 10) : 20) + 'px'"
+        --oh-text: "=props.contentTextColor || (themeOptions.dark === 'dark' ? '#eceef2' : '#181a1f')"
+        --oh-text-muted: "=(themeOptions.dark === 'dark' ? '#9aa0ab' : '#5f6672')"
+        --oh-header-color: "=props.headerTextColor || 'var(--oh-text)'"
+        --oh-header-size: "=(props.headerTextSize ? Number.parseInt(props.headerTextSize, 10) : 25) + 'px'"
+        --oh-footer-color: "=props.footerTextColor || 'var(--oh-text-muted)'"
+        --oh-footer-size: "=(props.footerTextSize ? Number.parseInt(props.footerTextSize, 10) : 16) + 'px'"
+        --f7-card-bg-color: var(--oh-surface)
+        --f7-card-border-radius: var(--oh-radius)
+        --f7-card-box-shadow: none
         --f7-card-margin-horizontal: 4px
         --f7-card-margin-vertical: 4px
-        --f7-card-outline-border-color: "=props.cardBorderColor ? props.cardBorderColor : '#c95826'"
-        background-color: var(--f7-card-bg-color)
-        background-image: "=(props.cardBgImageShow == true || props.cardBgImageShow == 'true') && props.cardBgImage ? 'url(/static/' + props.cardBgImage + ')' : 'none'"
-        border: "=props.cardBorderSize ? props.cardBorderSize + 'px solid var(--f7-card-outline-border-color)' : '3px solid var(--f7-card-outline-border-color)'"
-        color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
-        font-size: "=props.contentTextSize ? props.contentTextSize + 'px' : '18px'"
+        --f7-card-outline-border-color: var(--oh-border)
+        backdrop-filter: "=(props.cardBgBlur && Number(props.cardBgBlur) > 0) ? ('blur(' + Number(props.cardBgBlur) + 'px)') : 'none'"
+        -webkit-backdrop-filter: "=(props.cardBgBlur && Number(props.cardBgBlur) > 0) ? ('blur(' + Number(props.cardBgBlur) + 'px)') : 'none'"
+        background-color: var(--oh-surface)
+        background-image: "=(props.cardBgImageShow && props.cardBgImage) ? ((themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(26,28,32,0.88) 0%, rgba(26,28,32,0.72) 100%), ' : 'linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.76) 100%), ') + 'url(/static/' + props.cardBgImage + ')') : (props.cardBgGradientShow === false ? 'none' : (themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.00) 65%)' : 'linear-gradient(180deg, rgba(15,23,42,0.03) 0%, rgba(15,23,42,0.00) 65%)'))"
+        border: var(--oh-border-width) solid var(--oh-border)
+        border-radius: var(--oh-radius)
+        box-sizing: border-box
+        color: var(--oh-text)
+        font-size: "=(props.contentTextSize ? Number.parseInt(props.contentTextSize, 10) : 18) + 'px'"
+        font-variant-numeric: tabular-nums
+        overflow: hidden
     slots:
       default:
         - component: f7-card-header
           config:
+            visible: "=props.headerShow == 'true' || props.headerShow === true"
             style:
               --f7-card-header-border-color: transparent
-              --f7-card-header-font-size: "=props.headerTextSize ? props.headerTextSize + 'px' : '25px'"
-              --f7-card-header-font-weight: 800
-              --f7-card-header-min-height: "=(props.headerShow == true || props.headerShow == 'true') ? '35px' : '0px'"
-              --f7-card-header-text-color: "=props.headerTextColor ? props.headerTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
+              --f7-card-header-font-size: var(--oh-header-size)
+              --f7-card-header-font-weight: 600
+              --f7-card-header-min-height: "=props.headerShow == 'true' || props.headerShow === true ? '35px' : '0px'"
+              --f7-card-header-text-color: var(--oh-header-color)
+              border-bottom: 1px solid var(--oh-border)
+              box-sizing: border-box
+              font-variant-numeric: tabular-nums
               justify-content: flex-start
-              margin-left: "=(Number.parseInt(props.cardBorderRadius) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius) > 50) ? '10px' : '0px'"
-              padding-bottom: 0px
+              letter-spacing: -0.01em
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              padding: 13px 20px
           slots:
             default:
               - component: oh-icon
                 config:
-                  icon: "=props.iconName ? props.iconName : 'f7:house'"
+                  icon: "=props.iconName || 'f7:house'"
                   style:
-                    color: "=props.iconColor ? props.iconColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
+                    color: "=props.iconColor || 'var(--oh-text)'"
                     padding-right: 10px
                   visible: =props.iconShow
-                  width: "=props.iconSize ? props.iconSize + 'px' : '30px'"
+                  width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
               - component: Label
                 config:
-                  text: "=props.headerText ? props.headerText : 'Header'"
-                  visible: =props.headerShow
+                  text: "=props.headerText || 'Header'"
+                  visible: "=props.headerShow == 'true' || props.headerShow === true"
         - component: f7-card-content
           config:
             style:
               align-items: center
+              box-sizing: border-box
               display: flex
-              height: "=props.cardHeight ? props.cardHeight + 'px' : ''"
+              height: "=props.cardHeight ? Number.parseInt(props.cardHeight, 10) + 'px' : ''"
               justify-content: center
-              margin-left: "=(Number.parseInt(props.cardBorderRadius) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius) > 50) ? '10px' : '0px'"
-              margin-top: -10px
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              min-height: "=(190 + (props.deviceIconSize ? 1.2 * Number(props.deviceIconSize) : 0)) + 'px'"
+              min-width: 0
+              overflow: hidden
+              padding: 18px 20px 28px 20px
+              width: 100%
           slots:
             default:
               - component: f7-block
                 config:
                   style:
-                    margin-top: -10px
+                    box-sizing: border-box
+                    margin: 0
+                    min-width: 0
+                    padding: 0
+                    text-align: center
+                    width: 100%
                 slots:
                   default:
                     - component: f7-row
@@ -294,13 +351,16 @@ widgets:
                             slots:
                               default:
                                 - component: f7-block-header
+                                  config:
+                                    style:
+                                      margin-bottom: 10px
                                   slots:
                                     default:
                                       - component: Label
                                         config:
                                           style:
-                                            color: "=props.contentTextColor ? props.contentTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
-                                            font-size: "=props.deviceStateTextSize ? props.deviceStateTextSize + 'px' : '20px'"
+                                            color: var(--oh-text)
+                                            font-size: "=props.deviceStateTextSize ? Number.parseInt(props.deviceStateTextSize, 10) + 'px' : '20px'"
                                             font-weight: 700
                                           text: "=props.deviceItemState ? items[props.deviceItemState].state : 'N/A'"
                                 - component: f7-block
@@ -313,8 +373,9 @@ widgets:
                                       background: rgba(255,255,255,1)
                                       border-radius: 2px 2px 4px 4px
                                       box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px
-                                      height: "=props.deviceIconSize ? (120 + (120 / 100 * props.deviceIconSize) + 'px') : '120px'"
-                                      width: "=props.deviceIconSize ? (90 + (90 / 100 * props.deviceIconSize) + 'px') : '90px'"
+                                      height: "=props.deviceIconSize ? (120 + (120 / 100 * Number(props.deviceIconSize)) + 'px') : '120px'"
+                                      margin-bottom: 12px
+                                      width: "=props.deviceIconSize ? (90 + (90 / 100 * Number(props.deviceIconSize)) + 'px') : '90px'"
                                   slots:
                                     default:
                                       - component: f7-block
@@ -327,25 +388,25 @@ widgets:
                                             - no-margin
                                           style:
                                             border-bottom: 1pt solid lightgray
-                                            height: "=props.deviceIconSize ? (28 + (28 / 100 * props.deviceIconSize) + 'px') : '28px'"
-                                            padding-right: "=props.deviceIconSize ? (5 + (5 / 100 * props.deviceIconSize) + 'px') : '5px'"
-                                            width: "=props.deviceIconSize ? (90 + (90 / 100 * props.deviceIconSize) + 'px') : '90px'"
+                                            height: "=props.deviceIconSize ? (28 + (28 / 100 * Number(props.deviceIconSize)) + 'px') : '28px'"
+                                            padding-right: "=props.deviceIconSize ? (5 + (5 / 100 * Number(props.deviceIconSize)) + 'px') : '5px'"
+                                            width: "=props.deviceIconSize ? (90 + (90 / 100 * Number(props.deviceIconSize)) + 'px') : '90px'"
                                         slots:
                                           default:
                                             - component: f7-icon
                                               config:
                                                 color: gray
                                                 f7: circle_fill
-                                                size: "=props.deviceIconSize ? (15 + (15 / 100 * props.deviceIconSize) + 'px') : '15px'"
+                                                size: "=props.deviceIconSize ? (15 + (15 / 100 * Number(props.deviceIconSize)) + 'px') : '15px'"
                                             - component: f7-icon
                                               config:
                                                 color: gray
                                                 f7: circle_fill
-                                                size: "=props.deviceIconSize ? (15 + (15 / 100 * props.deviceIconSize) + 'px') : '15px'"
+                                                size: "=props.deviceIconSize ? (15 + (15 / 100 * Number(props.deviceIconSize)) + 'px') : '15px'"
                                             - component: f7-icon
                                               config:
                                                 f7: "=props.deviceItemState && items[props.deviceItemState].state == props.deviceStateOff ? 'circle_fill' : 'sun_min'"
-                                                size: "=props.deviceIconSize ? (15 + (15 / 100 * props.deviceIconSize) + 'px') : '15px'"
+                                                size: "=props.deviceIconSize ? (15 + (15 / 100 * Number(props.deviceIconSize)) + 'px') : '15px'"
                                                 style:
                                                   color: "=props.deviceItemState && items[props.deviceItemState].state == props.deviceStateOff ? 'gray' : 'red'"
                                       - component: f7-block
@@ -357,9 +418,9 @@ widgets:
                                           style:
                                             border: 5pt solid lightgray
                                             border-radius: 50%
-                                            height: "=props.deviceIconSize ? (70 + (70 / 100 * props.deviceIconSize) + 'px') : '70px'"
-                                            margin-top: "=props.deviceIconSize ? (12 + (12 / 100 * props.deviceIconSize) + 'px') : '12px'"
-                                            width: "=props.deviceIconSize ? (70 + (70 / 100 * props.deviceIconSize) + 'px') : '70px'"
+                                            height: "=props.deviceIconSize ? (70 + (70 / 100 * Number(props.deviceIconSize)) + 'px') : '70px'"
+                                            margin-top: "=props.deviceIconSize ? (12 + (12 / 100 * Number(props.deviceIconSize)) + 'px') : '12px'"
+                                            width: "=props.deviceIconSize ? (70 + (70 / 100 * Number(props.deviceIconSize)) + 'px') : '70px'"
                                         slots:
                                           default:
                                             - component: f7-block
@@ -415,7 +476,7 @@ widgets:
                                             - component: f7-icon
                                               config:
                                                 f7: "=props.deviceItemState && items[props.deviceItemState].state == props.deviceStateDone ? 'circle_bottomthird_split' : 'circle'"
-                                                size: "=props.deviceIconSize ? (50 + (50 / 100 * props.deviceIconSize) + 'px') : '50px'"
+                                                size: "=props.deviceIconSize ? (50 + (50 / 100 * Number(props.deviceIconSize)) + 'px') : '50px'"
                                                 style:
                                                   border-radius: 50%
                                                   box-shadow: 0 0 16px 8px rgba(0, 0, 0, 0.25) inset
@@ -436,16 +497,17 @@ widgets:
                                                       text: "=props.deviceItemRuntime ? items[props.deviceItemRuntime].displayState : (Math.floor(props.deviceItemRuntimeFix / 60) + ':' + (((props.deviceItemRuntimeFix % 60) < 10) ? ('0' + (props.deviceItemRuntimeFix % 60)) : (props.deviceItemRuntimeFix % 60)))"
         - component: f7-card-footer
           config:
+            visible: "=props.footerShow == 'true' || props.footerShow === true"
             style:
               --f7-card-footer-border-color: transparent
-              --f7-card-footer-font-size: "=props.footerTextSize ? props.footerTextSize + 'px' : '16px'"
+              --f7-card-footer-font-size: var(--oh-footer-size)
               --f7-card-footer-font-weight: 500
-              --f7-card-footer-min-height: "=(props.footerShow == true || props.footerShow == 'true') ? '20px' : '0px'"
-              --f7-card-footer-text-color: "=props.footerTextColor ? props.footerTextColor : (themeOptions.dark === 'dark' ? 'white' : 'black')"
-              margin-left: "=(Number.parseInt(props.cardBorderRadius) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius) > 50) ? '10px' : '0px'"
-          slots:
-            default:
-              - component: Label
-                config:
-                  text: "=props.footerText ? props.footerText : 'Footer'"
-                  visible: =props.footerShow
+              --f7-card-footer-min-height: "=props.footerShow == 'true' || props.footerShow === true ? '20px' : '0px'"
+              --f7-card-footer-text-color: var(--oh-footer-color)
+              border-top: 1px solid var(--oh-border)
+              box-sizing: border-box
+              flex-shrink: 0
+              font-variant-numeric: tabular-nums
+              margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
+              padding: 11px 20px
+              position: relative
