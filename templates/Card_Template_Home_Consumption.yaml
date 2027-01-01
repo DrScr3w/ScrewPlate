@@ -253,6 +253,13 @@ widgets:
           type: TEXT
           groupName: customGroup
         - context: item
+          description: Item that triggers the grid-to-battery charge line (shows the line when state is ON or 1)
+          label: Grid-to-Battery Charge Trigger Item (ON / 1)
+          name: itemGridBatteryCharge
+          required: false
+          type: TEXT
+          groupName: customGroup          
+        - context: item
           description: Home Consumption - Power (current Watt)
           label: Home Consumption - Power (current Watt)
           name: itemHomeConsumptionPower
@@ -312,13 +319,6 @@ widgets:
           description: Water Cisterne SoC (liter)
           label: Water Cisterne SoC (liter)
           name: itemWaterCisterneSoC
-          required: false
-          type: TEXT
-          groupName: customGroup
-        - context: item
-          description: Item that triggers the grid-to-battery charge line (shows the line when state is ON or 1)
-          label: Grid-to-Battery Charge Trigger Item (ON / 1)
-          name: itemGridBatteryCharge
           required: false
           type: TEXT
           groupName: customGroup
@@ -1220,6 +1220,7 @@ widgets:
                       config:
                         preserveAspectRatio: none
                         style:
+                          display: "=((props.itemGridBatteryCharge && props.itemGridBatteryCharge.trim() !== '' && items[props.itemGridBatteryCharge] && (items[props.itemGridBatteryCharge].state === 'ON' || items[props.itemGridBatteryCharge].state === 'on' || items[props.itemGridBatteryCharge].state === '1' || Number(items[props.itemGridBatteryCharge].state) === 1))) ? 'block' : 'none'"
                           grid-column: 1 / -1
                           grid-row: 1 / -1
                           height: 100%
@@ -1230,6 +1231,7 @@ widgets:
                           z-index: 2
                         tag: svg
                         viewBox: 0 0 810 598
+                        visible: "=props.itemGridBatteryCharge && props.itemGridBatteryCharge.trim() !== '' && items[props.itemGridBatteryCharge] && (items[props.itemGridBatteryCharge].state === 'ON' || items[props.itemGridBatteryCharge].state === 'on' || items[props.itemGridBatteryCharge].state === '1' || Number(items[props.itemGridBatteryCharge].state) === 1)"
                         xmlns: http://www.w3.org/2000/svg
                       slots:
                         default:
@@ -1244,14 +1246,14 @@ widgets:
                               stroke-width: 5
                               tag: path
                               vector-effect: non-scaling-stroke
-                              visible: "=props.itemGridBatteryCharge && items[props.itemGridBatteryCharge] && (((items[props.itemGridBatteryCharge].state + '').toUpperCase() === 'ON') || ((items[props.itemGridBatteryCharge].state + '') === '1'))"
+                              visible: "=props.itemGridBatteryCharge && props.itemGridBatteryCharge.trim() !== '' && items[props.itemGridBatteryCharge] && (items[props.itemGridBatteryCharge].state === 'ON' || items[props.itemGridBatteryCharge].state === 'on' || items[props.itemGridBatteryCharge].state === '1' || Number(items[props.itemGridBatteryCharge].state) === 1)"
                           - component: f7-row
                             config:
                               fill: rgb(156, 163, 113)
                               r: 5
                               tag: circle
                               vectorEffect: non-scaling-stroke
-                              visible: "=props.itemGridBatteryCharge && items[props.itemGridBatteryCharge] && (((items[props.itemGridBatteryCharge].state + '').toUpperCase() === 'ON') || ((items[props.itemGridBatteryCharge].state + '') === '1'))"
+                              visible: "=props.itemGridBatteryCharge && props.itemGridBatteryCharge.trim() !== '' && items[props.itemGridBatteryCharge] && (items[props.itemGridBatteryCharge].state === 'ON' || items[props.itemGridBatteryCharge].state === 'on' || items[props.itemGridBatteryCharge].state === '1' || Number(items[props.itemGridBatteryCharge].state) === 1)"
                             slots:
                               default:
                                 - component: f7-row
