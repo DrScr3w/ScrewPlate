@@ -4,7 +4,7 @@ widgets:
     tags:
       - Customizable Template
       - ScrewPlate
-      - Version 2.0
+      - Version 2.1
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"
@@ -62,7 +62,7 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: cardGroup
-        - description: "Input file name for Background Image (uploaded to /static/ folder)"
+        - description: Input file name for Background Image (uploaded to /static/ folder)
           label: Card Background Image
           name: cardBgImage
           required: false
@@ -171,6 +171,13 @@ widgets:
           required: false
           type: TEXT
           groupName: customGroup
+        - default: false
+          description: Round temperature to integer to save horizontal space
+          label: Round Temperature
+          name: temperatureRound
+          required: false
+          type: BOOLEAN
+          groupName: customGroup
         - description: "Use oh:, f7:, material: or iconify:iconSet:iconName"
           label: Icon for Temperature
           name: iconTemperature
@@ -248,9 +255,9 @@ widgets:
         --oh-radius: "=(props.cardBorderRadius ? Number.parseInt(props.cardBorderRadius, 10) : 20) + 'px'"
         --oh-text: "=props.contentTextColor || (themeOptions.dark === 'dark' ? '#eceef2' : '#181a1f')"
         --oh-text-muted: "=(themeOptions.dark === 'dark' ? '#9aa0ab' : '#5f6672')"
-        --oh-header-color: "=props.headerTextColor || 'var(--oh-text)'"
+        --oh-header-color: =props.headerTextColor || 'var(--oh-text)'
         --oh-header-size: "=(props.headerTextSize ? Number.parseInt(props.headerTextSize, 10) : 25) + 'px'"
-        --oh-footer-color: "=props.footerTextColor || 'var(--oh-text-muted)'"
+        --oh-footer-color: =props.footerTextColor || 'var(--oh-text-muted)'
         --oh-footer-size: "=(props.footerTextSize ? Number.parseInt(props.footerTextSize, 10) : 16) + 'px'"
         --f7-card-bg-color: var(--oh-surface)
         --f7-card-border-radius: var(--oh-radius)
@@ -273,7 +280,7 @@ widgets:
       default:
         - component: f7-card-header
           config:
-            visible: "=props.headerShow == 'true' || props.headerShow === true"
+            visible: =props.headerShow == 'true' || props.headerShow === true
             style:
               --f7-card-header-border-color: transparent
               --f7-card-header-font-size: var(--oh-header-size)
@@ -291,16 +298,16 @@ widgets:
             default:
               - component: oh-icon
                 config:
-                  icon: "=props.iconName || 'f7:house'"
+                  icon: =props.iconName || 'f7:house'
                   style:
-                    color: "=props.iconColor || 'var(--oh-text)'"
+                    color: =props.iconColor || 'var(--oh-text)'
                     padding-right: 10px
                   visible: =props.iconShow
                   width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
               - component: Label
                 config:
-                  text: "=props.headerText || 'Header'"
-                  visible: "=props.headerShow == 'true' || props.headerShow === true"
+                  text: =props.headerText || 'Header'
+                  visible: =props.headerShow == 'true' || props.headerShow === true
         - component: f7-card-content
           config:
             style:
@@ -323,7 +330,7 @@ widgets:
                     box-sizing: border-box
                     display: grid
                     gap: 10px
-                    grid-template-columns: "repeat(4, minmax(0, 1fr))"
+                    grid-template-columns: repeat(4, minmax(0, 1fr))
                     margin: 0
                     min-width: 0
                     padding: 0
@@ -337,7 +344,7 @@ widgets:
                           align-items: center
                           background-color: var(--oh-surface-elevated)
                           border: 1px solid var(--oh-border)
-                          border-radius: "=(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'"
+                          border-radius: =(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'
                           box-shadow: "=(themeOptions.dark === 'dark' ? '0 4px 12px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06)' : '0 4px 12px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.8)')"
                           box-sizing: border-box
                           display: flex
@@ -365,9 +372,9 @@ widgets:
                               default:
                                 - component: oh-icon
                                   config:
-                                    color: "=props.contentIconColor || 'var(--oh-text)'"
+                                    color: =props.contentIconColor || 'var(--oh-text)'
                                     height: "=props.contentIconSize ? Number.parseInt(props.contentIconSize, 10) + 'px' : '30px'"
-                                    icon: "=props.iconTemperature || 'iconify:oui:temperature'"
+                                    icon: =props.iconTemperature || 'iconify:oui:temperature'
                                 - component: Label
                                   config:
                                     style:
@@ -376,14 +383,14 @@ widgets:
                                       overflow: hidden
                                       text-overflow: ellipsis
                                       white-space: nowrap
-                                    text: "=props.itemTemperature ? (items[props.itemTemperature].displayState ? items[props.itemTemperature].displayState : items[props.itemTemperature].state) : 'n/a'"
+                                    text: "=props.itemTemperature ? ((props.temperatureRound == 'true' || props.temperatureRound === true) ? (Number.isNaN(Number.parseFloat(items[props.itemTemperature].state)) ? (items[props.itemTemperature].displayState || items[props.itemTemperature].state) : (Math.round(Number.parseFloat(items[props.itemTemperature].state)) + ' ' + (((items[props.itemTemperature].displayState || items[props.itemTemperature].state || '').match(/°[CF]/i) || ['°C'])[0]))) : (items[props.itemTemperature].displayState ? items[props.itemTemperature].displayState : items[props.itemTemperature].state)) : 'n/a'"
                     - component: f7-block
                       config:
                         style:
                           align-items: center
                           background-color: var(--oh-surface-elevated)
                           border: 1px solid var(--oh-border)
-                          border-radius: "=(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'"
+                          border-radius: =(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'
                           box-shadow: "=(themeOptions.dark === 'dark' ? '0 4px 12px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06)' : '0 4px 12px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.8)')"
                           box-sizing: border-box
                           display: flex
@@ -411,9 +418,9 @@ widgets:
                               default:
                                 - component: oh-icon
                                   config:
-                                    color: "=props.contentIconColor || 'var(--oh-text)'"
+                                    color: =props.contentIconColor || 'var(--oh-text)'
                                     height: "=props.contentIconSize ? Number.parseInt(props.contentIconSize, 10) + 'px' : '30px'"
-                                    icon: "=props.iconHumidity || 'iconify:material-symbols:humidity-percentage-rounded'"
+                                    icon: =props.iconHumidity || 'iconify:material-symbols:humidity-percentage-rounded'
                                 - component: Label
                                   config:
                                     style:
@@ -429,7 +436,7 @@ widgets:
                           align-items: center
                           background-color: var(--oh-surface-elevated)
                           border: 1px solid var(--oh-border)
-                          border-radius: "=(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'"
+                          border-radius: =(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'
                           box-shadow: "=(themeOptions.dark === 'dark' ? '0 4px 12px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06)' : '0 4px 12px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.8)')"
                           box-sizing: border-box
                           display: flex
@@ -457,7 +464,7 @@ widgets:
                                   config:
                                     color: "=(Number(items[props.itemLightGroup].state) > 0) ? '#f0ca59' : (props.contentIconColor || 'var(--oh-text)')"
                                     height: "=props.contentIconSize ? Number.parseInt(props.contentIconSize, 10) + 'px' : '30px'"
-                                    icon: "=props.iconLight || 'iconify:ion:bulb'"
+                                    icon: =props.iconLight || 'iconify:ion:bulb'
                                 - component: Label
                                   config:
                                     style:
@@ -473,7 +480,7 @@ widgets:
                           align-items: center
                           background-color: var(--oh-surface-elevated)
                           border: 1px solid var(--oh-border)
-                          border-radius: "=(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'"
+                          border-radius: =(Math.max(10, (Number.parseInt(props.cardBorderRadius || '20', 10) - 4))) + 'px'
                           box-shadow: "=(themeOptions.dark === 'dark' ? '0 4px 12px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06)' : '0 4px 12px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.8)')"
                           box-sizing: border-box
                           display: flex
@@ -501,7 +508,7 @@ widgets:
                                   config:
                                     color: "=(Number(items[props.itemWindowGroup].state) > 0) ? '#f0ca59' : (props.contentIconColor || 'var(--oh-text)')"
                                     height: "=props.contentIconSize ? Number.parseInt(props.contentIconSize, 10) + 'px' : '30px'"
-                                    icon: "=props.iconWindow || 'iconify:ic:outline-window'"
+                                    icon: =props.iconWindow || 'iconify:ic:outline-window'
                                 - component: Label
                                   config:
                                     style:
@@ -513,7 +520,7 @@ widgets:
                                     text: "=(Number(items[props.itemWindowGroup].state) > 0) ? items[props.itemWindowGroup].state : '0'"
         - component: f7-card-footer
           config:
-            visible: "=props.footerShow == 'true' || props.footerShow === true"
+            visible: =props.footerShow == 'true' || props.footerShow === true
             style:
               --f7-card-footer-border-color: transparent
               --f7-card-footer-font-size: var(--oh-footer-size)
@@ -532,4 +539,4 @@ widgets:
             default:
               - component: Label
                 config:
-                  text: "=props.footerText || 'Footer'"
+                  text: =props.footerText || 'Footer'
