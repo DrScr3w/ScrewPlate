@@ -2,10 +2,9 @@ version: 1
 widgets:
   Card_Template_Home_Consumption:
     tags:
-    tags:
       - Customizable Template
       - ScrewPlate
-      - Version 2.5
+      - Version 2.6
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"
@@ -317,9 +316,9 @@ widgets:
           type: TEXT
           groupName: customGroup
         - context: item
-          description: Water Cisterne SoC (%)
-          label: Water Cisterne SoC (%)
-          name: itemWaterCisterneSoCPercent
+          description: Item that triggers the grid-to-battery charge line (shows the line when state is ON or 1)
+          label: Grid-to-Battery Charge Trigger Item (ON / 1)
+          name: itemGridBatteryCharge
           required: false
           type: TEXT
           groupName: customGroup
@@ -711,7 +710,7 @@ widgets:
                                           xlink:href: "#path10"
                           - component: f7-row
                             config:
-                              d: M 515,68 H 735 V 100
+                              d: M 515,50 H 735 V 100
                               fill: none
                               id: path11
                               stroke: rgb(156, 163, 113)
@@ -1216,6 +1215,57 @@ widgets:
                                 text-overflow: ellipsis
                                 white-space: nowrap
                               text: = @props.itemCarBatterySOC
+                    # Overlay SVG: Grid-to-Battery charge path + animated dot
+                    - component: f7-col
+                      config:
+                        preserveAspectRatio: none
+                        style:
+                          grid-column: 1 / -1
+                          grid-row: 1 / -1
+                          height: 100%
+                          overflow: visible
+                          pointer-events: none
+                          position: relative
+                          width: 100%
+                          z-index: 2
+                        tag: svg
+                        viewBox: 0 0 810 598
+                        xmlns: http://www.w3.org/2000/svg
+                      slots:
+                        default:
+                          - component: f7-row
+                            config:
+                              d: M 515,150 V 195 H 625 V 523 H 590
+                              fill: none
+                              id: pathGridBatteryCharge
+                              stroke: rgb(156, 163, 113)
+                              stroke-linecap: square
+                              stroke-linejoin: miter
+                              stroke-width: 5
+                              tag: path
+                              vector-effect: non-scaling-stroke
+                              visible: "=props.itemGridBatteryCharge && items[props.itemGridBatteryCharge] && (((items[props.itemGridBatteryCharge].state + '').toUpperCase() === 'ON') || ((items[props.itemGridBatteryCharge].state + '') === '1'))"
+                          - component: f7-row
+                            config:
+                              fill: rgb(156, 163, 113)
+                              r: 5
+                              tag: circle
+                              vectorEffect: non-scaling-stroke
+                              visible: "=props.itemGridBatteryCharge && items[props.itemGridBatteryCharge] && (((items[props.itemGridBatteryCharge].state + '').toUpperCase() === 'ON') || ((items[props.itemGridBatteryCharge].state + '') === '1'))"
+                            slots:
+                              default:
+                                - component: f7-row
+                                  config:
+                                    calcMode: linear
+                                    dur: 7s
+                                    repeatCount: indefinite
+                                    tag: animateMotion
+                                  slots:
+                                    default:
+                                      - component: f7-row
+                                        config:
+                                          tag: mpath
+                                          xlink:href: "#pathGridBatteryCharge"
         - component: f7-card-footer
           config:
             visible: "=props.footerShow ? true : false"
