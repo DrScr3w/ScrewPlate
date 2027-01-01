@@ -2,10 +2,9 @@ version: 1
 widgets:
   Card_Template_Basis:
     tags:
-      - Version 2.0
       - Customizable Template
-      - Card Template Basis
       - ScrewPlate
+      - Version 2.0
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"
@@ -63,7 +62,7 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: cardGroup
-        - description: "Input file name for Background Image (uploaded to /static/ folder)"
+        - description: Input file name for Background Image (uploaded to /static/ folder)
           label: Card Background Image
           name: cardBgImage
           required: false
@@ -197,9 +196,9 @@ widgets:
         --oh-radius: "=(props.cardBorderRadius ? Number.parseInt(props.cardBorderRadius, 10) : 20) + 'px'"
         --oh-text: "=props.contentTextColor || (themeOptions.dark === 'dark' ? '#eceef2' : '#181a1f')"
         --oh-text-muted: "=(themeOptions.dark === 'dark' ? '#9aa0ab' : '#5f6672')"
-        --oh-header-color: "=props.headerTextColor || 'var(--oh-text)'"
+        --oh-header-color: =props.headerTextColor || 'var(--oh-text)'
         --oh-header-size: "=(props.headerTextSize ? Number.parseInt(props.headerTextSize, 10) : 25) + 'px'"
-        --oh-footer-color: "=props.footerTextColor || 'var(--oh-text-muted)'"
+        --oh-footer-color: =props.footerTextColor || 'var(--oh-text-muted)'
         --oh-footer-size: "=(props.footerTextSize ? Number.parseInt(props.footerTextSize, 10) : 16) + 'px'"
         --f7-card-bg-color: var(--oh-surface)
         --f7-card-border-radius: var(--oh-radius)
@@ -222,7 +221,7 @@ widgets:
       default:
         - component: f7-card-header
           config:
-            visible: "=props.headerShow == 'true' || props.headerShow === true"
+            visible: =props.headerShow == 'true' || props.headerShow === true
             style:
               --f7-card-header-border-color: transparent
               --f7-card-header-font-size: var(--oh-header-size)
@@ -240,16 +239,16 @@ widgets:
             default:
               - component: oh-icon
                 config:
-                  icon: "=props.iconName || 'f7:house'"
+                  icon: =props.iconName || 'f7:house'
                   style:
-                    color: "=props.iconColor || 'var(--oh-text)'"
+                    color: =props.iconColor || 'var(--oh-text)'
                     padding-right: 10px
                   visible: =props.iconShow
                   width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
               - component: Label
                 config:
-                  text: "=props.headerText || 'Header'"
-                  visible: "=props.headerShow == 'true' || props.headerShow === true"
+                  text: =props.headerText || 'Header'
+                  visible: =props.headerShow == 'true' || props.headerShow === true
         - component: f7-card-content
           config:
             style:
@@ -281,7 +280,7 @@ widgets:
                         text: The status or other things are displayed here later
         - component: f7-card-footer
           config:
-            visible: "=props.footerShow == 'true' || props.footerShow === true"
+            visible: =props.footerShow == 'true' || props.footerShow === true
             style:
               --f7-card-footer-border-color: transparent
               --f7-card-footer-font-size: var(--oh-footer-size)
@@ -300,4 +299,4 @@ widgets:
             default:
               - component: Label
                 config:
-                  text: "=props.footerText || 'Footer'"
+                  text: =props.footerText || 'Footer'

@@ -2,10 +2,9 @@ version: 1
 widgets:
   Card_Template_Weather:
     tags:
-      - Card Template Weather
-      - Version 2.0
       - Customizable Template
       - ScrewPlate
+      - Version 2.0
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"

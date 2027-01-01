@@ -2,10 +2,9 @@ version: 1
 widgets:
   Card_Template_Switch_Light_Advanced:
     tags:
-      - Card Template Switch Light Advanced
-      - Version 2.0
       - Customizable Template
       - ScrewPlate
+      - Version 2.0
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"

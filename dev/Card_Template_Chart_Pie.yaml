@@ -2,7 +2,6 @@ version: 1
 widgets:
   Card_Template_Chart_Pie:
     tags:
-      - Card Template Chart Pie
       - Customizable Template
       - ScrewPlate
       - Version 2.3
@@ -277,10 +276,9 @@ widgets:
                     width: 100%
                 slots:
                   default:
-                    # DARK MODE CHART
                     - component: oh-chart
                       config:
-                        visible: "=themeOptions.dark === 'dark'"
+                        visible: =themeOptions.dark === 'dark'
                         height: 420px
                         options:
                           backgroundColor: transparent
@@ -304,16 +302,16 @@ widgets:
                                   selected: false
                                   value: =Number(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]).toFixed(0)
                               itemStyle:
-                                borderColor: "rgba(255,255,255,0.10)"
+                                borderColor: rgba(255,255,255,0.10)
                                 borderWidth: 1
                                 color: "#22252c"
                                 shadowBlur: 12
-                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowColor: rgba(0,0,0,0.28)
                                 shadowOffsetY: 4
                               label:
                                 show: true
                                 backgroundColor: "#22252c"
-                                borderColor: "rgba(255,255,255,0.10)"
+                                borderColor: rgba(255,255,255,0.10)
                                 borderRadius: 16
                                 borderWidth: 1
                                 color: "#eceef2"
@@ -343,7 +341,7 @@ widgets:
                                       - 2
                                       - 0
                                 shadowBlur: 12
-                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowColor: rgba(0,0,0,0.28)
                                 shadowOffsetY: 4
                               labelLine:
                                 show: false
@@ -387,13 +385,13 @@ widgets:
                                 borderRadius: 6
                                 borderWidth: 2
                                 shadowBlur: 12
-                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowColor: rgba(0,0,0,0.28)
                                 shadowOffsetY: 4
                               label:
                                 show: true
                                 alignTo: labelLine
                                 backgroundColor: "#22252c"
-                                borderColor: "rgba(255,255,255,0.10)"
+                                borderColor: rgba(255,255,255,0.10)
                                 borderRadius: 16
                                 borderWidth: 1
                                 color: "#eceef2"
@@ -423,12 +421,12 @@ widgets:
                                       - 2
                                       - 0
                                 shadowBlur: 12
-                                shadowColor: "rgba(0,0,0,0.28)"
+                                shadowColor: rgba(0,0,0,0.28)
                                 shadowOffsetY: 4
                               labelLine:
                                 show: true
                                 lineStyle:
-                                  color: "rgba(255,255,255,0.25)"
+                                  color: rgba(255,255,255,0.25)
                                   width: 1.5
                               radius:
                                 - 45%
@@ -437,10 +435,9 @@ widgets:
                               selectedMode: false
                               startAngle: 100
                               type: pie
-                    # LIGHT MODE CHART
                     - component: oh-chart
                       config:
-                        visible: "=themeOptions.dark !== 'dark'"
+                        visible: =themeOptions.dark !== 'dark'
                         height: 420px
                         options:
                           backgroundColor: transparent
@@ -464,16 +461,16 @@ widgets:
                                   selected: false
                                   value: =Number(items.Oh_Item_Power_Home_Consumption_Monthly.state.split(" ")[0]).toFixed(0)
                               itemStyle:
-                                borderColor: "rgba(15,23,42,0.11)"
+                                borderColor: rgba(15,23,42,0.11)
                                 borderWidth: 1
                                 color: "#f6f7f9"
                                 shadowBlur: 12
-                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowColor: rgba(15,23,42,0.08)
                                 shadowOffsetY: 4
                               label:
                                 show: true
                                 backgroundColor: "#f6f7f9"
-                                borderColor: "rgba(15,23,42,0.11)"
+                                borderColor: rgba(15,23,42,0.11)
                                 borderRadius: 16
                                 borderWidth: 1
                                 color: "#181a1f"
@@ -503,7 +500,7 @@ widgets:
                                       - 2
                                       - 0
                                 shadowBlur: 12
-                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowColor: rgba(15,23,42,0.08)
                                 shadowOffsetY: 4
                               labelLine:
                                 show: false
@@ -547,13 +544,13 @@ widgets:
                                 borderRadius: 6
                                 borderWidth: 2
                                 shadowBlur: 12
-                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowColor: rgba(15,23,42,0.08)
                                 shadowOffsetY: 4
                               label:
                                 show: true
                                 alignTo: labelLine
                                 backgroundColor: "#f6f7f9"
-                                borderColor: "rgba(15,23,42,0.11)"
+                                borderColor: rgba(15,23,42,0.11)
                                 borderRadius: 16
                                 borderWidth: 1
                                 color: "#181a1f"
@@ -583,12 +580,12 @@ widgets:
                                       - 2
                                       - 0
                                 shadowBlur: 12
-                                shadowColor: "rgba(15,23,42,0.08)"
+                                shadowColor: rgba(15,23,42,0.08)
                                 shadowOffsetY: 4
                               labelLine:
                                 show: true
                                 lineStyle:
-                                  color: "rgba(15,23,42,0.28)"
+                                  color: rgba(15,23,42,0.28)
                                   width: 1.5
                               radius:
                                 - 45%

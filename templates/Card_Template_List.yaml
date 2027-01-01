@@ -3,7 +3,6 @@ widgets:
   Card_Template_List:
     tags:
       - Customizable Template
-      - Card Template List
       - ScrewPlate
       - Version 2.0
     props:

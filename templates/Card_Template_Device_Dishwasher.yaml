@@ -3,9 +3,8 @@ widgets:
   Card_Template_Device_Dishwasher:
     tags:
       - Customizable Template
-      - Version 2.0
       - ScrewPlate
-      - Card Device Dishwasher
+      - Version 2.0
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"

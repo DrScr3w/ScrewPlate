@@ -2,10 +2,10 @@ version: 1
 widgets:
   Card_Template_Home_Consumption:
     tags:
-      - Card Template Home Consumption
+    tags:
       - Customizable Template
-      - Version 2.5
       - ScrewPlate
+      - Version 2.5
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"

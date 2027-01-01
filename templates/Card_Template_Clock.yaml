@@ -2,10 +2,9 @@ version: 1
 widgets:
   Card_Template_Clock:
     tags:
-      - Card Template Clock
-      - Version 2.0
       - Customizable Template
       - ScrewPlate
+      - Version 2.0
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"
@@ -20,7 +19,7 @@ widgets:
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Card Border Color
           name: cardBorderColor
           required: false
@@ -32,14 +31,14 @@ widgets:
           required: false
           type: TEXT
           groupName: cardGroup
-        - description: "Input like '#FFFFFF' or '#1a1c20' (Hex recommended for opacity)"
+        - description: Input like '#FFFFFF' or '#1a1c20' (Hex recommended for opacity)
           label: Card Background Color
           name: cardBgColor
           required: false
           type: TEXT
           groupName: cardGroup
         - default: true
-          description: "Subtle vertical gradient overlay on card background"
+          description: Subtle vertical gradient overlay on card background
           label: Card Background Gradient
           name: cardBgGradientShow
           required: false
@@ -63,7 +62,7 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: cardGroup
-        - description: "Input file name for Background Image (uploaded to /static/ folder)"
+        - description: Input file name for Background Image (uploaded to /static/ folder)
           label: Card Background Image
           name: cardBgImage
           required: false
@@ -81,7 +80,7 @@ widgets:
           required: false
           type: TEXT
           groupName: iconGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Icon Color
           name: iconColor
           required: false
@@ -99,13 +98,13 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: headerGroup
-        - description: "Input Text to display on Header"
+        - description: Input Text to display on Header
           label: Header
           name: headerText
           required: false
           type: TEXT
           groupName: headerGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Header Text Color
           name: headerTextColor
           required: false
@@ -123,13 +122,13 @@ widgets:
           required: false
           type: BOOLEAN
           groupName: footerGroup
-        - description: "Input Text to display on Footer"
+        - description: Input Text to display on Footer
           label: Footer
           name: footerText
           required: false
           type: TEXT
           groupName: footerGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Footer Text Color
           name: footerTextColor
           required: false
@@ -141,7 +140,7 @@ widgets:
           required: false
           type: TEXT
           groupName: footerGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Content Text Color
           name: contentTextColor
           required: false
@@ -159,7 +158,7 @@ widgets:
           required: false
           type: TEXT
           groupName: contentGroup
-        - description: "Input like '#FFFFFF' or 'red', 'yellow' etc."
+        - description: Input like '#FFFFFF' or 'red', 'yellow' etc.
           label: Content Icon Color
           name: contentIconColor
           required: false
@@ -181,11 +180,13 @@ widgets:
           type: TEXT
           groupName: customGroup
         - default: de
-          description: "Language for weekday display"
+          description: Language for weekday display
           label: Weekday Language
           name: dayLanguage
           required: false
           type: TEXT
+          groupName: customGroup
+          limitToOptions: true
           options:
             - label: Deutsch
               value: de
@@ -195,8 +196,6 @@ widgets:
               value: fr
             - label: Español
               value: es
-          limitToOptions: true
-          groupName: customGroup
       parameterGroups:
         - name: cardGroup
           label: Card Settings
@@ -229,9 +228,9 @@ widgets:
         --oh-radius: "=(props.cardBorderRadius ? Number.parseInt(props.cardBorderRadius, 10) : 20) + 'px'"
         --oh-text: "=props.contentTextColor || (themeOptions.dark === 'dark' ? '#eceef2' : '#181a1f')"
         --oh-text-muted: "=(themeOptions.dark === 'dark' ? '#9aa0ab' : '#5f6672')"
-        --oh-header-color: "=props.headerTextColor || 'var(--oh-text)'"
+        --oh-header-color: =props.headerTextColor || 'var(--oh-text)'
         --oh-header-size: "=(props.headerTextSize ? Number.parseInt(props.headerTextSize, 10) : 25) + 'px'"
-        --oh-footer-color: "=props.footerTextColor || 'var(--oh-text-muted)'"
+        --oh-footer-color: =props.footerTextColor || 'var(--oh-text-muted)'
         --oh-footer-size: "=(props.footerTextSize ? Number.parseInt(props.footerTextSize, 10) : 16) + 'px'"
         --f7-card-bg-color: var(--oh-surface)
         --f7-card-border-radius: var(--oh-radius)
@@ -243,7 +242,7 @@ widgets:
         -webkit-backdrop-filter: "=(props.cardBgBlur && Number(props.cardBgBlur) > 0) ? ('blur(' + Number(props.cardBgBlur) + 'px)') : 'none'"
         background-color: var(--oh-surface)
         background-image: "=(props.cardBgImageShow && props.cardBgImage) ? ((themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(26,28,32,0.88) 0%, rgba(26,28,32,0.72) 100%), ' : 'linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.76) 100%), ') + 'url(/static/' + props.cardBgImage + ')') : (props.cardBgGradientShow === false ? 'none' : (themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.00) 65%)' : 'linear-gradient(180deg, rgba(15,23,42,0.03) 0%, rgba(15,23,42,0.00) 65%)'))"
-        border: "var(--oh-border-width) solid var(--oh-border)"
+        border: var(--oh-border-width) solid var(--oh-border)
         border-radius: var(--oh-radius)
         box-sizing: border-box
         color: var(--oh-text)
@@ -261,26 +260,26 @@ widgets:
               --f7-card-header-font-weight: 600
               --f7-card-header-min-height: "=props.headerShow ? '35px' : '0px'"
               --f7-card-header-text-color: var(--oh-header-color)
-              border-bottom: "1px solid var(--oh-border)"
+              border-bottom: 1px solid var(--oh-border)
               box-sizing: border-box
               font-variant-numeric: tabular-nums
               justify-content: flex-start
-              letter-spacing: "-0.01em"
+              letter-spacing: -0.01em
               margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
               padding: 13px 20px
           slots:
             default:
               - component: oh-icon
                 config:
-                  icon: "=props.iconName || 'f7:house'"
+                  icon: =props.iconName || 'f7:house'
                   style:
-                    color: "=props.iconColor || 'var(--oh-text)'"
+                    color: =props.iconColor || 'var(--oh-text)'
                     padding-right: 10px
                   visible: =props.iconShow
                   width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
               - component: Label
                 config:
-                  text: "=props.headerText || 'Header'"
+                  text: =props.headerText || 'Header'
                   visible: =props.headerShow
         - component: f7-card-content
           config:
@@ -362,7 +361,7 @@ widgets:
               --f7-card-footer-font-weight: 500
               --f7-card-footer-min-height: "=props.footerShow ? '20px' : '0px'"
               --f7-card-footer-text-color: var(--oh-footer-color)
-              border-top: "1px solid var(--oh-border)"
+              border-top: 1px solid var(--oh-border)
               box-sizing: border-box
               flex-shrink: 0
               font-variant-numeric: tabular-nums
@@ -374,4 +373,4 @@ widgets:
             default:
               - component: Label
                 config:
-                  text: "=props.footerText || 'Footer'"
+                  text: =props.footerText || 'Footer'
