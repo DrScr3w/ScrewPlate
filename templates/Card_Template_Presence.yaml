@@ -4,7 +4,7 @@ widgets:
     tags:
       - Customizable Template
       - ScrewPlate
-      - Version 2.0
+      - Version 2.1
     props:
       parameters:
         - description: "Input without 'px' (Default: none)"
@@ -86,7 +86,7 @@ widgets:
           required: false
           type: TEXT
           groupName: iconGroup
-        - description: "Input without 'px' (Default: 30)"
+        - description: "Input without 'px' (Default: 20 in badge)"
           label: Icon Size
           name: iconSize
           required: false
@@ -387,27 +387,49 @@ widgets:
             visible: "=props.headerShow == 'true' || props.headerShow === true"
             style:
               --f7-card-header-border-color: transparent
-              --f7-card-header-font-size: var(--oh-header-size)
+              --f7-card-header-font-size: "min(var(--oh-header-size), 19px)"
               --f7-card-header-font-weight: 600
-              --f7-card-header-min-height: "=props.headerShow == 'true' || props.headerShow === true ? '35px' : '0px'"
+              --f7-card-header-min-height: "=props.headerShow == 'true' || props.headerShow === true ? '32px' : '0px'"
               --f7-card-header-text-color: var(--oh-header-color)
-              border-bottom: 1px solid var(--oh-border)
+              align-items: center
+              background: "=(themeOptions.dark === 'dark' ? 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.00) 100%)' : 'linear-gradient(180deg, rgba(15,23,42,0.025) 0%, rgba(15,23,42,0.00) 100%)')"
+              border-bottom: "1px solid color-mix(in srgb, var(--oh-border) 55%, transparent)"
               box-sizing: border-box
+              display: flex
               font-variant-numeric: tabular-nums
+              gap: 10px
               justify-content: flex-start
-              letter-spacing: -0.01em
+              letter-spacing: -0.015em
               margin-left: "=(Number.parseInt(props.cardBorderRadius || '20', 10) > 90) ? '30px' : (Number.parseInt(props.cardBorderRadius || '20', 10) > 50) ? '10px' : '0px'"
-              padding: 13px 20px
+              padding: 11px 16px 10px 16px
           slots:
             default:
-              - component: oh-icon
+              - component: f7-block
                 config:
-                  icon: "=props.iconName || 'f7:house'"
-                  style:
-                    color: "=props.iconColor || 'var(--oh-text)'"
-                    padding-right: 10px
                   visible: =props.iconShow
-                  width: "=(props.iconSize ? Number.parseInt(props.iconSize, 10) : 30) + 'px'"
+                  style:
+                    align-items: center
+                    background-color: var(--oh-surface-elevated)
+                    border: 1px solid var(--oh-border)
+                    border-radius: 9px
+                    box-sizing: border-box
+                    display: flex
+                    flex-shrink: 0
+                    height: 32px
+                    justify-content: center
+                    margin: 0
+                    padding: 0
+                    width: 32px
+                slots:
+                  default:
+                    - component: oh-icon
+                      config:
+                        height: "=(props.iconSize ? Math.min(Number.parseInt(props.iconSize, 10), 20) : 18) + 'px'"
+                        icon: "=props.iconName || 'f7:house'"
+                        style:
+                          color: "=props.iconColor || 'var(--oh-text)'"
+                          opacity: 0.9
+                        width: "=(props.iconSize ? Math.min(Number.parseInt(props.iconSize, 10), 20) : 18) + 'px'"
               - component: Label
                 config:
                   text: "=props.headerText || 'Header'"
@@ -453,7 +475,7 @@ widgets:
                           box-sizing: border-box
                           display: flex
                           flex-direction: column
-                          gap: 6px
+                          gap: 7px
                           justify-content: center
                           margin: 0
                           min-height: 84px
@@ -466,9 +488,10 @@ widgets:
                             config:
                               visible: "=props.personLabelShow == 'true' || props.personLabelShow === true"
                               style:
-                                color: var(--oh-text-muted)
-                                font-size: 0.78em
-                                font-weight: 600
+                                color: "=(themeOptions.dark === 'dark' ? 'rgba(236, 238, 242, 0.72)' : 'rgba(24, 26, 31, 0.68)')"
+                                font-size: 0.86em
+                                font-weight: 500
+                                letter-spacing: 0.02em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -484,6 +507,8 @@ widgets:
                             config:
                               style:
                                 color: var(--oh-text)
+                                font-weight: 600
+                                letter-spacing: 0.03em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -500,7 +525,7 @@ widgets:
                           box-sizing: border-box
                           display: flex
                           flex-direction: column
-                          gap: 6px
+                          gap: 7px
                           justify-content: center
                           margin: 0
                           min-height: 84px
@@ -513,9 +538,10 @@ widgets:
                             config:
                               visible: "=props.personLabelShow == 'true' || props.personLabelShow === true"
                               style:
-                                color: var(--oh-text-muted)
-                                font-size: 0.78em
-                                font-weight: 600
+                                color: "=(themeOptions.dark === 'dark' ? 'rgba(236, 238, 242, 0.72)' : 'rgba(24, 26, 31, 0.68)')"
+                                font-size: 0.86em
+                                font-weight: 500
+                                letter-spacing: 0.02em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -531,6 +557,8 @@ widgets:
                             config:
                               style:
                                 color: var(--oh-text)
+                                font-weight: 600
+                                letter-spacing: 0.03em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -547,7 +575,7 @@ widgets:
                           box-sizing: border-box
                           display: flex
                           flex-direction: column
-                          gap: 6px
+                          gap: 7px
                           justify-content: center
                           margin: 0
                           min-height: 84px
@@ -560,9 +588,10 @@ widgets:
                             config:
                               visible: "=props.personLabelShow == 'true' || props.personLabelShow === true"
                               style:
-                                color: var(--oh-text-muted)
-                                font-size: 0.78em
-                                font-weight: 600
+                                color: "=(themeOptions.dark === 'dark' ? 'rgba(236, 238, 242, 0.72)' : 'rgba(24, 26, 31, 0.68)')"
+                                font-size: 0.86em
+                                font-weight: 500
+                                letter-spacing: 0.02em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -578,6 +607,8 @@ widgets:
                             config:
                               style:
                                 color: var(--oh-text)
+                                font-weight: 600
+                                letter-spacing: 0.03em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -594,7 +625,7 @@ widgets:
                           box-sizing: border-box
                           display: flex
                           flex-direction: column
-                          gap: 6px
+                          gap: 7px
                           justify-content: center
                           margin: 0
                           min-height: 84px
@@ -607,9 +638,10 @@ widgets:
                             config:
                               visible: "=props.personLabelShow == 'true' || props.personLabelShow === true"
                               style:
-                                color: var(--oh-text-muted)
-                                font-size: 0.78em
-                                font-weight: 600
+                                color: "=(themeOptions.dark === 'dark' ? 'rgba(236, 238, 242, 0.72)' : 'rgba(24, 26, 31, 0.68)')"
+                                font-size: 0.86em
+                                font-weight: 500
+                                letter-spacing: 0.02em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
@@ -625,6 +657,8 @@ widgets:
                             config:
                               style:
                                 color: var(--oh-text)
+                                font-weight: 600
+                                letter-spacing: 0.03em
                                 max-width: 100%
                                 overflow: hidden
                                 text-overflow: ellipsis
